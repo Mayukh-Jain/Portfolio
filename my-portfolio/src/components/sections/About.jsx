@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { BookOpen, Award, ArrowUpRight, Github, FileText, Layers, ChevronDown, ChevronUp } from "lucide-react";
 import { education, certifications, personalDetails } from "../../data/portfolioData";
 import FadeIn from "../ui/FadeIn";
-import profileImg from "../../assets/image.png"; 
-import profileImg2 from "../../assets/profile.jpg"; 
+import profileImg from "../../assets/image.webp"; 
+import profileImg2 from "../../assets/profile.webp"; 
 
 const About = () => {
   // State for toggling certifications

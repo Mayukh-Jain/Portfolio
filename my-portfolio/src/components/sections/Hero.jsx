@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import LImg from '../../assets/hero.png';
+import LImg from '../../assets/hero.webp';
 import { VelocityScroll } from "../../components/ui/scroll-based-velocity";
 
 const HeroSection = () => {

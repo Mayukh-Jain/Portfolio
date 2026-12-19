@@ -1,10 +1,10 @@
-import cineAiImg from "../assets/project-images/cineai.png";
-import leafCompassImg from "../assets/project-images/leafcompass.png";
-import nyayaImg from "../assets/project-images/nyaya.png";
-import floodImg from "../assets/project-images/flood.png";
-import AcademiaImg from "../assets/project-images/Academia.png";
-import astraflowImg from "../assets/project-images/astraflow.png";
-import soulScriptImg from "../assets/project-images/soulscript.png";
+import cineAiImg from "../assets/project-images/cineai.webp";
+import leafCompassImg from "../assets/project-images/leafcompass.webp";
+import nyayaImg from "../assets/project-images/nyaya.webp";
+import floodImg from "../assets/project-images/flood.webp";
+import AcademiaImg from "../assets/project-images/Academia.webp";
+import astraflowImg from "../assets/project-images/astraflow.webp";
+import soulScriptImg from "../assets/project-images/soulscript.webp";
 
 export const personalDetails = {
   name: "Mayukh Jain",

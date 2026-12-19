@@ -4,7 +4,7 @@ export const certificates = [
     title: "AWS Certified Solutions Architect – Associate",
     issuer: "Amazon Web Services (AWS)",
     issuerLogo: "assets/logos/aws.svg", // TODO: replace with real asset
-    frontImage: "/awssa.png", // TODO: replace with real asset
+    frontImage: "/awssa.webp", // TODO: replace with real asset
     date: "Apr 2026",
     credentialId: "927665c832e1401b972f7fa121d55d6b",
     credentialUrl: "https://www.credly.com/users/mayukh-jain.4c6b99fe/badges#credly",
@@ -15,7 +15,7 @@ export const certificates = [
     title: "AWS Cloud Practitioner Essentials",
     issuer: "Amazon Web Services (AWS)",
     issuerLogo: "assets/logos/aws.svg", // TODO: replace with real asset
-    frontImage: "/awscpe.jpg", // TODO: replace with real asset
+    frontImage: "/awscpe.webp", // TODO: replace with real asset
     date: "Jan 2026",
     credentialId: "6a0f8e42-0c85-4a31-9cfa-b16627569aad",
     credentialUrl: "https://www.credly.com/users/mayukh-jain.4c6b99fe/badges#credly",
@@ -26,7 +26,7 @@ export const certificates = [
     title: "Information Technology Fundamentals",
     issuer: "IBM",
     issuerLogo: "assets/logos/ibm.svg", // TODO: replace with real asset
-    frontImage: "/it.png", // TODO: replace with real asset
+    frontImage: "/it.webp", // TODO: replace with real asset
     date: "Jan 2026",
     credentialId: "IBM-ITF-2026",
     credentialUrl: "#",
@@ -37,7 +37,7 @@ export const certificates = [
     title: "Introduction to Artificial Intelligence (AI)",
     issuer: "IBM",
     issuerLogo: "assets/logos/ibm.svg", // TODO: replace with real asset
-    frontImage: "/iai.jpg", // TODO: replace with real asset
+    frontImage: "/iai.webp", // TODO: replace with real asset
     date: "Dec 2025",
     credentialId: "KCNFDOU2N5DX",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/KCNFDOU2N5DX",
@@ -48,7 +48,7 @@ export const certificates = [
     title: "Applied Machine Learning in Python",
     issuer: "University of Michigan",
     issuerLogo: "assets/logos/michigan.svg", // TODO: replace with real asset
-    frontImage: "/mml.jpg", // TODO: replace with real asset
+    frontImage: "/mml.webp", // TODO: replace with real asset
     date: "Dec 2025",
     credentialId: "CU7EXBVGF6DQ",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/CU7EXBVGF6DQ",
@@ -59,7 +59,7 @@ export const certificates = [
     title: "Vityarthi Certified Fundamentals in AI & ML",
     issuer: "Vityarthi",
     issuerLogo: "assets/logos/vityarthi.svg", // TODO: replace with real asset
-    frontImage: "/ipp.jpg", // TODO: replace with real asset
+    frontImage: "/ipp.webp", // TODO: replace with real asset
     date: "May 2024",
     credentialId: "VIT-AIML-2024",
     credentialUrl: "#",
@@ -70,7 +70,7 @@ export const certificates = [
     title: "Introduction to Programming Using Python",
     issuer: "Vityarthi",
     issuerLogo: "assets/logos/vityarthi.svg", // TODO: replace with real asset
-    frontImage: "/vai.jpg", // TODO: replace with real asset
+    frontImage: "/vai.webp", // TODO: replace with real asset
     date: "Dec 2023",
     credentialId: "VIT-PY-2023",
     credentialUrl: "#",
@@ -81,7 +81,7 @@ export const certificates = [
     title: "Microsoft Certified: Azure Data Fundamentals",
     issuer: "Microsoft",
     issuerLogo: "assets/logos/azure.svg", // TODO: replace with real asset
-    frontImage: "/dp.jpg", // TODO: replace with real asset
+    frontImage: "/dp.webp", // TODO: replace with real asset
     date: "Jun 2025",
     credentialId: "wq7rM-2FMV",
     credentialUrl: "https://www.credly.com/users/mayukh-jain.4c6b99fe/badges#credly",
@@ -92,7 +92,7 @@ export const certificates = [
     title: "Dynamic Programming Camp Participation Certificate",
     issuer: "AlgoUniversity",
     issuerLogo: "assets/logos/algouniversity.svg", // TODO: replace with real asset
-    frontImage: "/algo.jpg", // TODO: replace with real asset
+    frontImage: "/algo.webp", // TODO: replace with real asset
     date: "Oct 2025",
     credentialId: "ALGO-DP-2025",
     credentialUrl: "#",
@@ -103,7 +103,7 @@ export const certificates = [
     title: "Introduction to Cloud Computing",
     issuer: "IBM",
     issuerLogo: "assets/logos/ibm.svg", // TODO: replace with real asset
-    frontImage: "/cc.jpg", // TODO: replace with real asset
+    frontImage: "/cc.webp", // TODO: replace with real asset
     date: "Sep 2025",
     credentialId: "UGTJYV37WV24",
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/UGTJYV37WV24",
@@ -114,7 +114,7 @@ export const certificates = [
     title: "Machine Learning in Collaboration with Google for Developers",
     issuer: "TheSmartBridge",
     issuerLogo: "assets/logos/google.svg", // TODO: replace with real asset
-    frontImage: "/sb.jpg", // TODO: replace with real asset
+    frontImage: "/sb.webp", // TODO: replace with real asset
     date: "Jul 2025",
     credentialId: "CC-ML-2025-13243",
     credentialUrl: "#",
@@ -125,7 +125,7 @@ export const certificates = [
     title: "Certificate of Participation - CodeRush Weekly Contest",
     issuer: "Unstop",
     issuerLogo: "assets/logos/unstop.svg", // TODO: replace with real asset
-    frontImage: "/aa.jpg", // TODO: replace with real asset
+    frontImage: "/aa.webp", // TODO: replace with real asset
     date: "Jul 2025",
     credentialId: "b895b989-1931-483d-ab30-926a6cb06d55",
     credentialUrl: "#",
@@ -136,7 +136,7 @@ export const certificates = [
     title: "Ai Prompt Engineering",
     issuer: "Chegg",
     issuerLogo: "assets/logos/chegg.svg", // TODO: replace with real asset
-    frontImage: "/pe.jpg", // TODO: replace with real asset
+    frontImage: "/pe.webp", // TODO: replace with real asset
     date: "Jul 2025",
     credentialId: "CHEGG-AI-2025",
     credentialUrl: "#",
@@ -147,7 +147,7 @@ export const certificates = [
     title: "Journey to Cloud: Envisioning Your Solution",
     issuer: "IBM",
     issuerLogo: "assets/logos/ibm.svg", // TODO: replace with real asset
-    frontImage: "/jc.png", // TODO: replace with real asset
+    frontImage: "/jc.webp", // TODO: replace with real asset
     date: "Jul 2025",
     credentialId: "IBM-JTC-2025",
     credentialUrl: "#",
@@ -158,7 +158,7 @@ export const certificates = [
     title: "Getting Started with Artificial Intelligence",
     issuer: "IBM",
     issuerLogo: "assets/logos/ibm.svg", // TODO: replace with real asset
-    frontImage: "/ai.png", // TODO: replace with real asset
+    frontImage: "/ai.webp", // TODO: replace with real asset
     date: "Jul 2025",
     credentialId: "IBM-GSAI-2025",
     credentialUrl: "#",
@@ -169,7 +169,7 @@ export const certificates = [
     title: "AWS APAC - Solutions Architecture Job Simulation",
     issuer: "Forage",
     issuerLogo: "assets/logos/forage.svg", // TODO: replace with real asset
-    frontImage: "/forage.jpg", // TODO: replace with real asset
+    frontImage: "/forage.webp", // TODO: replace with real asset
     date: "May 2025",
     credentialId: "ZnQpCSuiwSxKaPt43",
     credentialUrl: "#",
@@ -180,7 +180,7 @@ export const certificates = [
     title: "Introduction To Internet Of Things",
     issuer: "NPTEL",
     issuerLogo: "assets/logos/nptel.svg", // TODO: replace with real asset
-    frontImage: "/iot.jpg", // TODO: replace with real asset
+    frontImage: "/iot.webp", // TODO: replace with real asset
     date: "Apr 2025",
     credentialId: "NPTEL25CS44S459800383",
     credentialUrl: "#",
@@ -191,7 +191,7 @@ export const certificates = [
     title: "Python Complete Course",
     issuer: "Udemy",
     issuerLogo: "assets/logos/udemy.svg", // TODO: replace with real asset
-    frontImage: "/py.jpg", // TODO: replace with real asset
+    frontImage: "/py.webp", // TODO: replace with real asset
     date: "Feb 2025",
     credentialId: "UC-dbb02845-2fa9-41c8-9237-9b1bf92a7b7a",
     credentialUrl: "#",
@@ -202,7 +202,7 @@ export const certificates = [
     title: "Arduino Unplugged: Virtual Makers workshop",
     issuer: "VIT Bhopal University",
     issuerLogo: "assets/logos/vitb.svg", // TODO: replace with real asset
-    frontImage: "/tm.jpg", // TODO: replace with real asset
+    frontImage: "/tm.webp", // TODO: replace with real asset
     date: "Feb 2025",
     credentialId: "VITB-ARD-2025",
     credentialUrl: "#",
@@ -213,7 +213,7 @@ export const certificates = [
     title: "Google Cloud Computing Fundamentals",
     issuer: "Google Developers Group",
     issuerLogo: "assets/logos/google.svg", // TODO: replace with real asset
-    frontImage: "/gcc.jpg", // TODO: replace with real asset
+    frontImage: "/gcc.webp", // TODO: replace with real asset
     date: "Nov 2024",
     credentialId: "GDG-GCP-2024",
     credentialUrl: "#",
@@ -224,7 +224,7 @@ export const certificates = [
     title: "Introduction To Java",
     issuer: "LearnTube.ai",
     issuerLogo: "assets/logos/learntube.svg", // TODO: replace with real asset
-    frontImage: "/java.jpg", // TODO: replace with real asset
+    frontImage: "/java.webp", // TODO: replace with real asset
     date: "Sep 2024",
     credentialId: "INT-M-2-2171-986100",
     credentialUrl: "#",
@@ -234,8 +234,8 @@ export const certificates = [
       id: "cloudinary-media-iq",
       title: "Cloud to Crowd: Introduction to Media IQ for Developers",
       issuer: "Cloudinary",
-      issuerLogo: "/logo.png", // TODO: replace with real asset
-      frontImage: "/Cloudinary.png", // TODO: replace with real asset
+      issuerLogo: "/logo.webp", // TODO: replace with real asset
+      frontImage: "/Cloudinary.webp", // TODO: replace with real asset
       date: "May 2026",
       credentialId: "cldacad-68iunqwmsc",
       credentialUrl: "#",

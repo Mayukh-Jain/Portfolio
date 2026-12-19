@@ -30,7 +30,7 @@ const featuredItems = [
     description:
       "Led the architectural separation of the Osdag monolithic codebase into osdag-core and osdag-gui packages. Implemented headless 3D rendering via OCC.Display.OCCViewer.OffscreenRenderer, removed all PySide6 dependencies from the core engine, and raised the production PR. This enables Osdag to run in server/CLI environments without a display for the first time.",
     tags: ["Python", "OpenCASCADE", "PySide6", "MLOps", "Open Source"],
-    src: "/oss.png", // TODO: replace with a screenshot or architecture diagram
+    src: "/oss.webp", // TODO: replace with a screenshot or architecture diagram
     primaryLink:  { label: "Repository", href: "https://github.com/osdag-admin/Osdag", icon: Github },   // TODO: real PR URL
     secondaryLink:null,
   },
@@ -42,7 +42,7 @@ const featuredItems = [
     description:
       "Production-grade AI research assistant built on a retrieval-augmented generation pipeline. Indexes academic papers, extracts structured knowledge, and surfaces cited answers via a conversational interface. Deployed on Hugging Face's Space with Docker and Vercel.", // TODO: expand with real metrics
     tags: ["RAG", "LangChain", "AWS", "Docker", "FastAPI"],
-    src: "/Academia.png", // TODO: replace with project screenshot
+    src: "/Academia.webp", // TODO: replace with project screenshot
     primaryLink: { label: "View Live", href: "https://academia-ai-nu.vercel.app/", icon: ArrowUpRight },   // TODO: real live URL
     secondaryLink: { label: "Source Code", href: "https://github.com/Mayukh-Jain/Academia.ai", icon: Github },     // TODO: real repo URL
   },
@@ -54,7 +54,7 @@ const featuredItems = [
     description:
       "Earned the AWS Solutions Architect – Associate certification, validating expertise in designing distributed systems, selecting appropriate AWS services for cost, performance, and resilience, and applying the Well-Architected Framework across real-world cloud architectures.",
     tags: ["Cloud Architecture", "AWS", "Distributed Systems", "Well-Architected"],
-    src: "/awssa.png", // TODO: replace with badge or certificate image
+    src: "/awssa.webp", // TODO: replace with badge or certificate image
     primaryLink: { label: "Verify Credential", href: "https://www.credly.com/badges/bfafd0e0-539a-4605-b530-7ba8f6d23a74", icon: Award },  // TODO: real Credly URL
     secondaryLink: null,
   },

@@ -5,12 +5,12 @@
 **AI/ML Engineer & Cloud Architect**  
 Building production-grade AI systems with RAG, LLMs, MLOps, and cloud-native deployment.
 
-[![Hero-Section](./my-portfolio/public/Hero-section.png)](https://mayukhjain.vercel.app)
-[![About-Me](./my-portfolio/public/about-me.png)](https://mayukhjain.vercel.app/#about)
-[![Skills](./my-portfolio/public/skills.png)](https://mayukhjain.vercel.app/#skills)
-[![Projects](./my-portfolio/public/Projects.png)](https://mayukhjain.vercel.app/#work)
-[![Experience](./my-portfolio/public/Experience.png)](https://mayukhjain.vercel.app/#experience)
-[![Connect](./my-portfolio/public/connect.png)](https://mayukhjain.vercel.app/#contact)
+[![Hero-Section](./my-portfolio/public/Hero-section.webp)](https://mayukhjain.vercel.app)
+[![About-Me](./my-portfolio/public/about-me.webp)](https://mayukhjain.vercel.app/#about)
+[![Skills](./my-portfolio/public/skills.webp)](https://mayukhjain.vercel.app/#skills)
+[![Projects](./my-portfolio/public/Projects.webp)](https://mayukhjain.vercel.app/#work)
+[![Experience](./my-portfolio/public/Experience.webp)](https://mayukhjain.vercel.app/#experience)
+[![Connect](./my-portfolio/public/connect.webp)](https://mayukhjain.vercel.app/#contact)
 
 </div>
 
