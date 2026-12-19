@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" preserveAspectRatio="none">
+ <filter id="mist" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".006 .017" numOctaves="5" seed="27" result="field"/>
+  <feColorMatrix in="field" values="0 0 0 0 .45  0 0 0 0 .78  0 0 0 0 .39  0 3 0 0 -1.32" result="cloud"/>
+  <feDisplacementMap in="cloud" in2="field" scale="78" xChannelSelector="R" yChannelSelector="B"/>
+ </filter>
+ <rect width="960" height="240" filter="url(#mist)"/>
+</svg>

@@ -1,0 +1,397 @@
+#contact[data-near] {
+  --art: url(../../assets/artwork/livingroom.webp);
+}
+section#contact {
+  padding: 0;
+  background: #020101;
+  height: 100svh;
+  min-height: 590px;
+}
+.signal,
+.roomSet,
+.roomArt,
+.roots,
+.interference {
+  position: absolute;
+  inset: 0;
+}
+.signal {
+  color: #fff2d8;
+}
+.roomSet {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+}
+.roomArt {
+  background:
+    linear-gradient(#0905059c, transparent 26%, #07101612 60%, #090401bd),
+    var(--art, none) center/cover;
+  z-index: -2;
+  transition: filter 0.75s;
+}
+.alternate .roomArt {
+  filter: hue-rotate(178deg) saturate(0.78) brightness(0.59);
+}
+.roots {
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.6s;
+  background:
+    radial-gradient(ellipse at 18% 63%, #a5021e70, transparent 43%),
+    radial-gradient(circle, #e3f7ff 1px, transparent 2px) 0 0/97px 137px,
+    radial-gradient(circle, #ff939b 1px, transparent 1.8px) 0 0/143px 93px;
+}
+.alternate .roots {
+  opacity: 0.9;
+}
+.alternate.tuned .roots {
+  animation: spores 15s linear infinite;
+}
+@keyframes spores {
+  to {
+    background-position:
+      0 0,
+      97px -137px,
+      0 -93px;
+  }
+}
+.interference {
+  opacity: 0;
+  background:
+    repeating-linear-gradient(0deg, #dbe9ef40 0 1px, #000 2px 4px),
+    linear-gradient(100deg, #300102, #877b70, #200001);
+}
+.alphabet {
+  width: 53%;
+  position: relative;
+  translate: 0 -6vh;
+}
+.wireRow {
+  display: flex;
+  position: relative;
+  height: min(13vh, 9vw);
+  justify-content: space-around;
+}
+.wireRow svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 60%;
+  filter: drop-shadow(1px 3px 2px #23120899);
+}
+.wireRow button {
+  position: relative;
+  top: calc(var(--drop) * 0.6);
+  height: 80%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #160e0b;
+  font: 700 min(4vw, 6.6vh)/1 Caveat;
+  rotate: var(--turn);
+  text-shadow: 0 0 9px #ffdf8d;
+}
+.wireRow i {
+  display: block;
+  width: min(1.1vw, 1.9vh);
+  height: 25%;
+  border-radius: 30% 30% 65% 65%;
+  background: radial-gradient(ellipse, #fff 0%, var(--hue) 56%, #170f0e99);
+  box-shadow:
+    0 0 8px var(--hue),
+    0 0 20px var(--hue);
+  border-top: 4px solid #21160f;
+  opacity: 0.83;
+}
+.alternate .wireRow button {
+  --hue: #ff2a39 !important;
+  color: #e4f5ff;
+  text-shadow: 0 2px 8px #000;
+}
+.wireRow button:is(:hover, .shining, :focus-visible) i {
+  opacity: 1;
+  scale: 1.55;
+  background: #fff;
+  box-shadow:
+    0 0 7px white,
+    0 0 16px 5px var(--hue),
+    0 0 55px 14px var(--hue);
+}
+.wireRow button.shining {
+  color: white;
+  text-shadow: 0 0 12px var(--hue);
+}
+.tuned .wireRow button.shining i {
+  animation: ignite 0.16s;
+}
+@keyframes ignite {
+  from {
+    opacity: 0.2;
+    scale: 0.95;
+  }
+}
+.switch,
+.transmit,
+.fin button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 12px monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 13px 18px;
+}
+.switch {
+  position: absolute;
+  top: 125%;
+  left: 50%;
+  translate: -50%;
+  background: #170d09d9;
+  white-space: nowrap;
+  border: 1px solid #ffdb8988;
+}
+.switch svg {
+  color: #ffb957;
+}
+.alternate .switch svg {
+  color: #ff5e65;
+}
+.signalForm {
+  width: 38%;
+  max-width: 530px;
+  padding: clamp(19px, 2.4vw, 45px);
+  background: #140b08e8;
+  box-shadow: 0 12px 45px #0c040599;
+  border: 1px solid #eeaa683b;
+}
+.alternate .signalForm {
+  background: #050d19ed;
+}
+.signalForm small {
+  color: #f7ad63;
+}
+.signalForm h2 {
+  font: normal min(3.4vw, 6vh)/1 Georgia;
+  text-transform: none;
+  margin: 1.5vh 0 2.6vh;
+}
+.signalForm label {
+  display: block;
+  margin: 1.6vh 0;
+  letter-spacing: 1px;
+  font-size: 11px;
+  color: #ffdeb8;
+}
+.signalForm label:before {
+  display: none;
+}
+.signalForm input,
+.signalForm textarea {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: white;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #e7ba8380;
+  font: 16px/1.35 Arial;
+  padding: 5px 0;
+}
+.signalForm textarea {
+  height: clamp(56px, 9vh, 130px);
+  resize: none;
+}
+.signalForm textarea::placeholder {
+  color: #c2aca1;
+}
+.transmit {
+  background: #ffca83;
+  color: #251209;
+  width: 100%;
+  font-weight: bold;
+}
+.alternate .transmit {
+  background: #fb6b66;
+}
+.transmit:disabled {
+  opacity: 0.64;
+  cursor: default;
+}
+.signalForm [role="status"] {
+  font: 13px Arial;
+  margin: 9px 0;
+  color: #ffe197;
+}
+.socials {
+  display: flex;
+  justify-content: space-between;
+  font: 13px Arial;
+  margin-top: 16px;
+}
+.signalForm a:hover,
+.signalForm [role="status"] a {
+  text-decoration: underline;
+}
+#credits {
+  background: #030303;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.current6 header,
+.current6 footer {
+  display: none;
+}
+.roll strong {
+  display: block;
+  font: clamp(24px, 3vw, 50px) Georgia;
+  margin: 12px 0 5vh;
+}
+.roll small {
+  color: #bdab8c;
+}
+.roll p {
+  font: italic 18px Georgia;
+  max-width: none;
+}
+.fin h2 {
+  font: normal clamp(48px, 8vw, 120px) Georgia;
+  letter-spacing: 0.1em;
+}
+.fin button {
+  margin: auto;
+  border: 1px solid #fff6;
+  border-radius: 50px;
+}
+.rolling .roll {
+  animation: rollCredits 3.6s ease-out both;
+}
+.rolling .fin {
+  animation: finalCard 1.2s 2.5s backwards;
+}
+@keyframes rollCredits {
+  from {
+    opacity: 0;
+    transform: translateY(60vh);
+  }
+  25% {
+    opacity: 1;
+  }
+}
+@keyframes finalCard {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  section#contact {
+    min-height: 760px;
+  }
+  .roomSet {
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 6%;
+  }
+  .alphabet {
+    translate: none;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .wireRow {
+    height: clamp(49px, 6.4vh, 70px);
+  }
+  .wireRow i {
+    width: 9px;
+  }
+  .wireRow button {
+    font-size: 28px;
+  }
+  .switch {
+    position: static;
+    translate: none;
+    margin: 22px auto 0;
+    padding: 8px 13px;
+    font-size: 10px;
+  }
+  .signalForm {
+    width: 100%;
+    padding: 16px 20px;
+  }
+  .signalForm h2 {
+    font-size: 28px;
+    margin: 6px 0 10px;
+  }
+  .signalForm label {
+    margin: 8px 0;
+  }
+  .signalForm textarea {
+    height: 52px;
+  }
+  .transmit {
+    padding: 10px;
+  }
+  .socials {
+    margin-top: 10px;
+  }
+  .current5 footer {
+    display: none;
+  }
+}
+@media (max-height: 640px) and (orientation: landscape) {
+  .signalForm {
+    padding: 14px;
+  }
+  .signalForm h2 {
+    font-size: 26px;
+  }
+  .current5 footer {
+    display: none;
+  }
+}
+.otherRoom {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#03030a66, transparent 32%, #04000555),
+    url(../../assets/artwork/alternate.webp) center/cover;
+  z-index: -2;
+  animation: powerCut 0.6s both;
+}
+@keyframes powerCut {
+  from {
+    filter: brightness(0);
+  }
+  to {
+    filter: brightness(1);
+  }
+}
+.mobileCredits {
+  display: none;
+}
+@media (max-width: 760px) and (orientation: portrait),
+  (max-height: 640px) and (orientation: landscape) {
+  .mobileCredits {
+    position: absolute;
+    bottom: 2%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    right: 6%;
+    font: 11px monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}

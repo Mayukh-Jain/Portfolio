@@ -1,0 +1,409 @@
+section#skills {
+  background:
+    radial-gradient(ellipse at 70% 37%, #173b28, transparent 60%),
+    linear-gradient(125deg, #101b12, #040a08 80%);
+  color: #f4f4d9;
+}
+#skills:after {
+  opacity: 0.08;
+}
+.lab {
+  display: grid;
+  grid-template-columns: 38% 58%;
+  gap: 4%;
+  width: 100%;
+  align-items: center;
+}
+.bench,
+.rack {
+  position: relative;
+  z-index: 1;
+}
+.lab label,
+.matches,
+.formula {
+  color: #d7e881;
+}
+.lab h2 {
+  font: normal min(6.4vw, 10vh)/1.05 Anton;
+  letter-spacing: -0.02em;
+  margin: 2.8vh 0;
+}
+.lab em {
+  color: #d6df79;
+  font: italic 1.17em/0.92 Georgia;
+  text-transform: none;
+  letter-spacing: -0.065em;
+}
+.lab p {
+  font: clamp(14px, 1.25vw, 20px)/1.5 Arial;
+  color: #c8d3bd;
+  max-width: 330px;
+  margin: 0 0 3vh;
+}
+.mixture,
+.mixture span,
+.matches,
+.matches button,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mixture button:not(.clear) {
+  width: min(4.6vw, 7vh);
+  aspect-ratio: 1;
+  border: 1px solid #dbeb84;
+  color: #eafa89;
+  font: 600 22px Georgia;
+  background: #bced5514;
+}
+.mixture button:disabled {
+  background: transparent;
+  border: 1px dashed #bcce9880;
+  cursor: default;
+}
+.mixture i {
+  font: 20px monospace;
+  color: #8f9f76;
+}
+.clear {
+  padding: 7px;
+}
+.matches {
+  margin-top: 15px;
+  align-content: start;
+  flex-wrap: wrap;
+  min-height: 76px;
+  font: 14px/1.4 monospace;
+  gap: 6px 14px;
+}
+.matches button {
+  gap: 4px;
+  padding: 3px 0;
+  border-bottom: 1px solid #c8da7880;
+}
+.matches button:hover {
+  color: white;
+}
+.legend {
+  justify-content: space-between;
+  margin-bottom: 17px;
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.type0 {
+  --c: #aee691;
+}
+.type1 {
+  --c: #f8d575;
+}
+.type2 {
+  --c: #7de2c6;
+}
+.type3 {
+  --c: #e2eab8;
+}
+.legend span:before {
+  content: "";
+  display: inline-block;
+  background: var(--c);
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+}
+.elements {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.elements button {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+  color: var(--c);
+  height: min(8.4vw, 13vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.elements b {
+  font: normal min(3.25vw, 5vh) Georgia;
+  letter-spacing: -0.045em;
+}
+.elements sup {
+  position: absolute;
+  left: 6px;
+  top: 5px;
+  font: 10px monospace;
+}
+.elements button span {
+  font: clamp(9px, 0.78vw, 13px) Arial;
+}
+.elements .muted {
+  border-color: #71877460;
+  background: #111a13;
+  color: #9aa69b;
+}
+.elements button:is([aria-pressed="true"], :hover, :focus-visible) {
+  background: var(--c);
+  color: #0a1a11;
+  transform: translateY(-3px);
+}
+.lab details {
+  position: relative;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  font: 14px monospace;
+}
+.lab summary {
+  font: inherit;
+  cursor: pointer;
+}
+.lab details > div {
+  position: absolute;
+  bottom: 140%;
+  background: #0c1c12;
+  border: 1px solid #9ac982;
+  padding: 15px;
+  max-height: 46vh;
+  overflow: auto;
+}
+.lab details p {
+  font-size: 14px;
+  max-width: none;
+  margin: 6px;
+}
+.lab details strong {
+  color: #d7e881;
+}
+.formula {
+  position: absolute;
+  top: 14%;
+  right: 7%;
+  font: italic 2vw Georgia;
+  opacity: 0;
+}
+.lab:before,
+.lab:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.lab:before {
+  background:
+    radial-gradient(ellipse at 35% 48%, #6aaf3999, transparent 48%),
+    radial-gradient(ellipse at 70% 36%, #bfd84a66, transparent 43%),
+    radial-gradient(ellipse at 62% 77%, #38a86988, transparent 45%);
+}
+.assemble:before {
+  animation: vapor 1.55s both;
+}
+.assemble .formula {
+  animation: equation 1.4s both;
+}
+.assemble .elements button {
+  animation: bond 0.46s calc(0.04s * var(--order)) backwards;
+}
+.reacting:after {
+  background: radial-gradient(
+    circle,
+    #fffce0,
+    #c8f983 6%,
+    #64bf8155 25%,
+    transparent 50%
+  );
+  animation: reaction 0.55s both;
+  z-index: 3;
+}
+@keyframes vapor {
+  0% {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24%) scale(1.25);
+  }
+}
+@keyframes equation {
+  20% {
+    opacity: 0.67;
+  }
+  100% {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+}
+@keyframes bond {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+}
+@keyframes reaction {
+  0% {
+    opacity: 0;
+    transform: scale(0.05);
+  }
+  50% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  .lab {
+    display: block;
+  }
+  .lab h2 {
+    font-size: min(11vw, 6vh);
+    margin: 1.4vh 0;
+  }
+  .lab br {
+    display: none;
+  }
+  .lab em {
+    margin-left: 10px;
+  }
+  .lab p {
+    margin-bottom: 1.4vh;
+    font-size: 13px;
+  }
+  .mixture button:not(.clear) {
+    width: 4.6vh;
+    font-size: 16px;
+  }
+  .matches {
+    font-size: 12px;
+    min-height: 7vh;
+    margin-top: 6px;
+    gap: 2px 8px;
+  }
+  .legend {
+    font-size: 9px;
+    letter-spacing: 0;
+    gap: 2px;
+    margin: 8px 0;
+  }
+  .elements {
+    gap: 3px;
+  }
+  .elements button {
+    height: min(9vh, 16vw);
+    gap: 2px;
+  }
+  .elements sup {
+    top: 2px;
+    left: 3px;
+    font-size: 8px;
+  }
+  .elements b {
+    font-size: 6vw;
+  }
+  .elements button span {
+    font-size: 2.08vw;
+  }
+  .lab details {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .lab h2 {
+    font-size: 7vh;
+    margin: 6px 0;
+  }
+  .lab p {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .matches {
+    font-size: 11px;
+    margin-top: 4px;
+    min-height: 40px;
+  }
+  .legend {
+    font-size: 9px;
+    gap: 2px;
+    margin-bottom: 6px;
+  }
+  .elements sup {
+    font-size: 8px;
+    left: 2px;
+    top: 2px;
+  }
+  .elements {
+    gap: 3px;
+  }
+  .elements button span {
+    font-size: 8px;
+  }
+  .mixture,
+  .mixture span {
+    gap: 5px;
+  }
+  .mixture button:not(.clear) {
+    font-size: 14px;
+  }
+  .lab details {
+    margin-top: 5px;
+  }
+}
+
+.mixture {
+  position: relative;
+  width: fit-content;
+}
+.reaction {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  width: 88%;
+  pointer-events: none;
+  color: #ccff88;
+  animation: combine 1.55s both;
+}
+.vapour {
+  fill: #9aff69;
+  filter: blur(12px);
+  opacity: 0.34;
+}
+.bonds path {
+  stroke-dasharray: 1;
+  animation: bond 0.58s ease-out;
+}
+@keyframes combine {
+  from {
+    opacity: 0;
+    transform: translateY(22%) scale(0.6);
+  }
+  32%,
+  56% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-28%) scale(1.08);
+  }
+}
+@keyframes bond {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

@@ -1,0 +1,555 @@
+#experience[data-near] {
+  --art: url(../../assets/artwork/slate.webp);
+}
+section#experience {
+  padding: 0;
+  background: #030706;
+  overflow: visible;
+  z-index: 1;
+  color: #fff5d9;
+}
+#experience:after {
+  opacity: 0.09;
+}
+.forest-seam {
+  position: absolute;
+  left: 0;
+  top: -100%;
+  width: 100%;
+  height: 300%;
+  pointer-events: none;
+  fill: none;
+  stroke-width: 2;
+  z-index: 1;
+}
+.forest-seam path,
+.strand {
+  stroke-dasharray: 1 1;
+}
+.forest-seam path {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.forest {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 6%;
+  overflow: hidden;
+  isolation: isolate;
+  justify-content: space-between;
+}
+.slate,
+.chalkSurface,
+.slate:after {
+  position: absolute;
+  inset: 0;
+}
+.slate {
+  z-index: -1;
+}
+.chalkSurface {
+  inset: -4%;
+  background: var(--art, none) 60% center/cover;
+  transform: translate(var(--x, 0px), var(--y, 0px));
+  transition: transform 1s ease-out;
+}
+.slate:after {
+  content: "";
+  background:
+    linear-gradient(90deg, #100e0b88, #15110c44 38%, #0001 75%),
+    linear-gradient(#010604c9, transparent 30%, transparent 70%, #030807c9);
+}
+.forest-copy {
+  width: 42%;
+  text-shadow: 0 2px 9px #000;
+}
+.forest-copy label,
+.forest-copy time,
+.pulls {
+  color: #f4cc80;
+}
+.forest-copy article {
+  animation: memory 0.5s both;
+}
+@keyframes memory {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+#experience .forest h2 {
+  font: normal min(6.4vw, 10vh)/0.98 Georgia;
+  text-transform: none;
+  letter-spacing: -0.055em;
+  margin: 3.5vh 0 2.5vh;
+}
+.forest-copy strong {
+  display: block;
+  font: italic clamp(19px, 1.9vw, 30px) Georgia;
+}
+.forest-copy time {
+  display: block;
+  margin: 12px 0;
+  font: 13px monospace;
+  letter-spacing: 0.1em;
+}
+.forest-copy p {
+  font: clamp(15px, 1.3vw, 21px)/1.5 Arial;
+  margin: 2.8vh 0 1.6vh;
+  color: #e1e6dd;
+}
+.pulls {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font: 13px Arial;
+}
+.pulls a:hover {
+  text-decoration: underline;
+}
+.knot {
+  position: relative;
+  width: min(49vw, 75svh);
+  aspect-ratio: 1;
+  color: #efcf8d;
+  text-shadow: 0 2px 8px #000;
+}
+.knot svg {
+  width: 100%;
+  filter: drop-shadow(0 1px 2px #17110b);
+}
+.timepoint {
+  position: absolute;
+  translate: -50% -50%;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+}
+.timepoint i {
+  width: 15px;
+  height: 15px;
+  background: #fff5ca;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #302b25,
+    0 0 0 4px currentColor;
+  transition: scale 0.3s;
+}
+.timepoint:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition: scale 0.3s;
+}
+.timepoint:is(:hover, [aria-pressed="true"]) i {
+  scale: 1.45;
+}
+.timepoint:is(:hover, [aria-pressed="true"]):before {
+  scale: 1.3;
+  opacity: 1;
+}
+.timepoint span,
+.knot small,
+.year {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.timepoint span {
+  top: 100%;
+  font: 13px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 5px 9px;
+  background: #141310ba;
+  color: #fff5db;
+}
+.timepoint:first-of-type span {
+  top: auto;
+  bottom: 100%;
+}
+.timepoint[aria-pressed="true"] span {
+  color: currentColor;
+  border-bottom: 1px solid;
+}
+.year {
+  top: 52.5%;
+  translate: -50% -50%;
+  font: 600 min(4vw, 6vh) Caveat;
+  color: #fff3ce;
+}
+.knot small {
+  bottom: 0;
+  font-size: 11px;
+}
+@media (max-aspect-ratio: 1/1) {
+  .forest {
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 3vh;
+  }
+  .slate:after {
+    background: linear-gradient(
+      #010604b3,
+      transparent 32%,
+      #030b09d4 61%,
+      #020707ee
+    );
+  }
+  .knot {
+    width: min(84vw, 39svh);
+  }
+  .forest-copy {
+    width: 100%;
+    min-height: 32svh;
+  }
+  #experience .forest h2 {
+    font-size: min(10vw, 5vh);
+    margin: 1.7vh 0;
+  }
+  .forest-copy strong {
+    font-size: 18px;
+  }
+  .forest-copy time {
+    margin: 7px 0;
+    font-size: 11px;
+  }
+  .forest-copy p {
+    max-width: none;
+    font-size: 14px;
+    margin: 1vh 0;
+  }
+  .timepoint span {
+    font-size: 10px;
+  }
+  .knot small {
+    font-size: 9px;
+  }
+  .year {
+    font-size: 5vw;
+  }
+}
+@media (max-height: 540px) {
+  .forest-copy p,
+  .pulls {
+    font-size: 12px;
+  }
+  .forest-copy strong {
+    font-size: 16px;
+  }
+  .timepoint span {
+    font-size: 10px;
+  }
+  .knot small {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forest-seam {
+    display: none;
+  }
+}
+
+.labNotes {
+  pointer-events: none;
+  position: absolute;
+  inset: 4%;
+  color: #f2e9cf;
+  font: clamp(20px, 2.6vw, 52px)/1.1 Caveat;
+}
+.labNotes > * {
+  position: absolute;
+}
+.relativity {
+  left: 12%;
+  top: 14%;
+  rotate: -7deg;
+  opacity: 0.36;
+}
+.relativity span {
+  margin-left: 37%;
+  font-size: 0.77em;
+  opacity: 0.75;
+}
+.erasure {
+  left: 17%;
+  bottom: 9%;
+  rotate: -4deg;
+  opacity: 0.28;
+  filter: blur(0.6px);
+  mask-image: repeating-linear-gradient(
+    177deg,
+    #000 0px,
+    #0006 4px,
+    #0002 6px,
+    #000b 15px
+  );
+}
+.erasure:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    173deg,
+    transparent 43%,
+    currentColor 44%,
+    transparent 46%
+  );
+}
+.ephemeris {
+  width: min(24vw, 39vh);
+  left: 37%;
+  top: 7%;
+  opacity: 0.33;
+  font-size: 25px;
+}
+.brassDial {
+  position: absolute;
+  width: min(10.5vw, 17vh);
+  min-width: 68px;
+  aspect-ratio: 1;
+  right: 2.2%;
+  top: 19%;
+  rotate: -24deg;
+  padding: 0.75%;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  z-index: 3;
+  background: conic-gradient(
+    #4a3018,
+    #c49750,
+    #604022,
+    #edc885,
+    #75522b,
+    #35200e,
+    #e5bd76,
+    #4a3018
+  );
+  box-shadow:
+    inset 0 0 0 2px #281907,
+    inset 0 0 0 4px #c79c57,
+    0 10px 24px #000c;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+.brassDial:hover,
+.brassDial:focus-visible {
+  transform: scale(1.045);
+  box-shadow:
+    inset 0 0 0 2px #281907,
+    inset 0 0 0 4px #f2cf8a,
+    0 0 28px rgba(201, 166, 107, 0.38),
+    0 14px 30px #000d;
+  outline: none;
+}
+.brassDial:focus-visible {
+  outline: 2px solid #f4cc80;
+  outline-offset: 8px;
+}
+.brassDial:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+.brassDial:before {
+  content: "";
+  position: absolute;
+  left: 41%;
+  bottom: 97%;
+  width: 13%;
+  aspect-ratio: 1;
+  border: 4px solid #94713e;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0a0502;
+}
+.compassRim {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 4%;
+  background: repeating-conic-gradient(#9f844b 0 1deg, #231b12 1deg 6deg);
+  box-shadow: 0 0 0 2px #3a2915;
+}
+.brassDial svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(#e2cb95, #b99a60 55%, #48351d 76%);
+  font: bold 9px Georgia;
+  fill: #291c0c;
+}
+.brassDial:after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(130deg, #fff6, transparent 38%, #160d0777);
+}
+.compassNeedle {
+  transform: rotate(28deg);
+  transform-origin: 0px 0px;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.brassDial:hover .compassNeedle,
+.brassDial:focus-visible .compassNeedle {
+  transform: rotate(-18deg);
+}
+.brassDial.is-rewinding .compassNeedle {
+  animation: compass-rewind 0.65s cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+@keyframes compass-rewind {
+  0% {
+    transform: rotate(-18deg);
+  }
+  100% {
+    transform: rotate(-332deg);
+  }
+}
+.compassGuide {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  border: 1px dashed rgba(244, 204, 128, 0.14);
+  pointer-events: none;
+  transition:
+    border-color 0.45s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+  opacity: 0.55;
+}
+.brassDial:hover .compassGuide,
+.brassDial:focus-visible .compassGuide {
+  border-color: rgba(244, 204, 128, 0.62);
+  transform: rotate(26deg) scale(1.06);
+  opacity: 1;
+}
+.compassAnnotation {
+  position: absolute;
+  right: 112%;
+  top: 46%;
+  transform: translateY(-50%) rotate(24deg) translateX(8px);
+  font: 600 clamp(17px, 1.8vw, 28px)/1 Caveat, cursive;
+  color: #f4dfae;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.92),
+    0 0 18px rgba(201, 166, 107, 0.4);
+  transition:
+    opacity 0.42s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.brassDial:hover .compassAnnotation,
+.brassDial:focus-visible .compassAnnotation {
+  opacity: 0.96;
+  transform: translateY(-50%) rotate(24deg) translateX(0);
+}
+.compassRipple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(244, 204, 128, 0.85);
+  pointer-events: none;
+  opacity: 0;
+}
+.brassDial.is-rewinding .compassRipple {
+  animation: compass-ripple 0.72s ease-out forwards;
+}
+@keyframes compass-ripple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+.knot > svg {
+  overflow: visible;
+}
+.construction {
+  color: #efe2bc;
+  pointer-events: none;
+}
+.timepoint span {
+  font: 600 clamp(16px, min(1.6vw, 2.6vh), 26px)/1 Caveat;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  background: radial-gradient(ellipse, #100f0dee 20%, transparent 75%);
+  rotate: -4deg;
+  text-shadow:
+    0 1px 3px #000,
+    0 0 6px #000;
+}
+.timepoint:nth-of-type(2) span {
+  rotate: 4deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .litGuide {
+    animation: traceGuide 1.45s ease-out;
+  }
+}
+@keyframes traceGuide {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  16%,
+  38% {
+    opacity: 1;
+    stroke: #fff2a7;
+    stroke-width: 2;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .relativity {
+    left: 2%;
+    top: 16%;
+    font-size: 4vw;
+  }
+  .erasure {
+    left: 11%;
+    bottom: 5%;
+  }
+  .ephemeris {
+    left: auto;
+    right: 0;
+    top: 14%;
+    width: 30vw;
+  }
+  .brassDial {
+    bottom: auto;
+    top: 13%;
+    width: 14vw;
+    min-width: 56px;
+    right: 3%;
+  }
+  .compassAnnotation {
+    font-size: 16px;
+    right: 108%;
+  }
+  .timepoint span {
+    font-size: min(4.6vw, 2.3svh);
+  }
+}
+@media (max-height: 540px) {
+  .timepoint span {
+    font-size: 14px;
+  }
+  .relativity,
+  .erasure {
+    opacity: 0.15;
+  }
+}

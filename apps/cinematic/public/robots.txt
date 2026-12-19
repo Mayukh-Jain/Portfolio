@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /classic/
+Disallow: /*?preview=1
+
+Sitemap: https://mayukhjain.vercel.app/sitemap.xml

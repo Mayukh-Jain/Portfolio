@@ -1,0 +1,303 @@
+import ResumeLink from "../../components/ResumeLink";
+import { useEffect, useRef } from "react";
+import { RotateCcw, ArrowDown } from "lucide-react";
+import { outline } from "../../components/Figure";
+import src from "../../assets/artwork/ink.webp";
+import "./ink.css";
+
+const picture = new Image();
+picture.src = src;
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const smooth = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x));
+const [head, glasses] = outline.map((d) => new Path2D(d));
+function dot(c, x, y, r) {
+  c.beginPath();
+  c.arc(x, y, r, 0, Math.PI * 2);
+  c.fill();
+}
+
+// A stable field lets each patch of ink return at the same scroll position.
+function makeWash() {
+  const mask = document.createElement("canvas");
+  mask.width = 360;
+  mask.height = 240;
+  const ctx = mask.getContext("2d");
+  let seed = 37;
+  const random = () =>
+    (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const values = new Float32Array(360 * 240);
+  for (const step of [60, 30, 15, 7, 3, 1]) {
+    const stride = Math.ceil(360 / step) + 1;
+    const grid = Float32Array.from(
+      { length: stride * (Math.ceil(240 / step) + 1) },
+      random,
+    );
+    for (let i = 0; i < values.length; i++) {
+      const x = (i % 360) / step,
+        y = Math.floor(i / 360) / step;
+      const a = Math.floor(y) * stride + Math.floor(x),
+        u = smooth(x % 1),
+        v = smooth(y % 1);
+      values[i] +=
+        ((grid[a] * (1 - u) + grid[a + 1] * u) * (1 - v) +
+          (grid[a + stride] * (1 - u) + grid[a + stride + 1] * u) * v -
+          0.5) *
+        Math.sqrt(step) *
+        0.037;
+    }
+  }
+  const pixels = ctx.createImageData(360, 240);
+  for (let i = 0; i < values.length; i++) {
+    const distance = Math.hypot(
+      ((i % 360) - 180) / 180,
+      (Math.floor(i / 360) - 120) / 120,
+    );
+    values[i] = clamp(0.75 - distance * 0.46 + values[i]) * 0.72 + 0.12;
+  }
+  return (c, progress) => {
+    for (let i = 0; i < values.length; i++)
+      pixels.data[i * 4 + 3] =
+        255 * smooth((progress - values[i] + 0.12) / 0.24);
+    ctx.putImageData(pixels, 0, 0);
+    c.globalCompositeOperation = "destination-out";
+    c.drawImage(mask, -600, -400, 1200, 800);
+  };
+}
+const sheet = document.createElement("canvas");
+sheet.width = 1200;
+sheet.height = 800;
+const g = sheet.getContext("2d");
+const ready = Promise.all([
+  picture.decode(),
+  document.fonts.load("132px Anton"),
+]).then(() => {
+  g.drawImage(picture, 0, 0, 1200, 800);
+  const pixels = g.getImageData(0, 0, 1200, 800),
+    data = pixels.data;
+  for (let i = 0; i < data.length; i += 4) {
+    data[i + 3] = 255 - data[i];
+    data[i] = data[i + 1] = data[i + 2] = 9;
+  }
+  g.putImageData(pixels, 0, 0);
+  return makeWash();
+});
+export default function Ink({ intro, replay, motion, active, loop }) {
+  const ref = useRef();
+  useEffect(() => {
+    if (intro) {
+      ref.current.width = ref.current.width;
+      return;
+    }
+    if (!active) return;
+    const canvas = ref.current,
+      c = canvas.getContext("2d"),
+      stage = canvas.parentElement;
+    let frame = null,
+      done = false,
+      start,
+      last = 0,
+      x = 0,
+      y = 0,
+      force = 0,
+      width,
+      height,
+      size;
+    const drops = [];
+    let wash;
+
+    let scroll = 0;
+    const home = stage.parentElement;
+    const board = home.nextElementSibling.querySelector(".caseScene");
+    function wake() {
+      if (!done && wash && frame === null) frame = requestAnimationFrame(draw);
+    }
+    function resize() {
+      wake();
+      const ratio = Math.min(devicePixelRatio, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      c.setTransform(
+        ratio,
+        0,
+        0,
+        ratio,
+        (width / 2) * ratio,
+        height * 0.46 * ratio,
+      );
+      size = Math.min(width * 0.97, height * 1.01);
+    }
+    function move(e) {
+      const rect = canvas.getBoundingClientRect();
+      x = (Math.abs(e.clientX - width / 2) / size) * 1200;
+      y = ((e.clientY - rect.top - height * 0.46) / size) * 1200;
+      force = motion ? 1 : 0;
+      wake();
+    }
+    function splash(e) {
+      move(e);
+      const created = performance.now();
+      for (let i = 0; i < 46; i++) {
+        const a = Math.random() * 6.28,
+          d = Math.random() ** 2 * 165;
+        drops.push({
+          x,
+          y,
+          dx: Math.cos(a) * d,
+          dy: Math.sin(a) * d,
+          r: (Math.random() * 14) / (1 + d / 36) + 1,
+          t: created,
+        });
+      }
+    }
+    function draw(now) {
+      if (done) return;
+      frame = null;
+      const target = motion ? clamp(window.scrollY / height) : 0;
+      const dt = Math.min(40, now - last);
+      if (target === scroll && target === 1) return;
+      if (target === scroll && now - start > 3200 && dt < 15) {
+        wake();
+        return;
+      }
+      const previous = scroll;
+      scroll += (target - scroll) * (1 - Math.exp(-dt / 125));
+      if (Math.abs(target - scroll) < 0.0005) scroll = target;
+      if (motion && (scroll !== previous || !last)) {
+        board.style.setProperty("--case", smooth((scroll - 0.32) / 0.36));
+        board.style.setProperty("--pull", 1 - smooth((scroll - 0.44) / 0.39));
+        board.style.setProperty("--string", smooth((scroll - 0.67) / 0.22));
+        board.style.setProperty("--notes", smooth((scroll - 0.79) / 0.2));
+        stage.style.setProperty("--caption", 1 - smooth(scroll / 0.3));
+        stage.style.setProperty("--paper", 1 - smooth((scroll - 0.21) / 0.75));
+      }
+      last = now;
+      const t = motion ? (now - start) / 1000 : 5;
+      const bloom = smooth(t / 2.65),
+        reveal = smooth((t - 0.22) / 1.6);
+
+      force *= Math.exp(-dt / 220);
+      c.clearRect(-width, -height, width * 2, height * 2);
+      c.save();
+      c.scale(size / 1200, size / 1200);
+      const zoom = 1 + scroll * 0.14 - 0.045 * (1 - bloom);
+      c.scale(zoom, zoom);
+      for (let sign of [-1, 1]) {
+        c.save();
+        c.scale(sign, 1);
+        if (loop && t < 2.55) {
+          const fold = 1 - smooth((t - 0.72) / 1.83);
+          c.transform(1 - 0.18 * fold, -0.26 * fold, 0, 1 - 0.14 * fold, 0, 0);
+        }
+        if (force < 0.01 || bloom < 1) {
+          c.drawImage(sheet, 600, 0, 600, 800, 0, -400, 600, 800);
+        } else
+          for (let row = 0; row < 800; row += 4) {
+            const dy = row - 400;
+            const flow =
+              force *
+              Math.exp(-(((dy - y) / 115) ** 2)) *
+              Math.sin(dy * 0.028 + now * 0.005) *
+              65;
+            const widthAtRow = Math.max(
+              0,
+              600 + flow + Math.sin(dy * 0.04 + t * 2) * 4 * force,
+            );
+
+            c.drawImage(sheet, 600, row, 600, 4, 0, dy, widthAtRow, 4);
+          }
+        c.fillStyle = "#100f0e";
+        for (const d of drops) {
+          const age = (now - d.t) / 1000,
+            progress = motion ? smooth(age * 2) : 1;
+          c.save();
+          c.globalAlpha *= 1 - smooth((age - 2) / 2);
+          dot(
+            c,
+            d.x + d.dx * progress,
+            d.y + d.dy * progress,
+            d.r * (1 + progress),
+          );
+          c.restore();
+        }
+        c.restore();
+      }
+      while (drops.length && now - drops[0].t > 4000) drops.shift();
+      c.save();
+      c.globalAlpha *= reveal;
+      c.scale(0.86, 0.86);
+      c.translate(-326, -526 + 12 * (1 - reveal));
+      c.fillStyle = "#080808";
+      c.fill(head);
+      c.globalCompositeOperation = "destination-out";
+      c.lineWidth = 8;
+      c.stroke(glasses);
+      c.restore();
+      c.save();
+      c.globalAlpha *= smooth((t - 0.65) / 1.35);
+      c.fillStyle = "#090909";
+      c.beginPath();
+      c.ellipse(0, 42, 415, 115, 0, 0, Math.PI * 2);
+      c.fill();
+      c.globalCompositeOperation = "destination-out";
+      c.font = "132px Anton";
+      c.textAlign = "center";
+      c.fillText("MAYUKH JAIN", 0, 99, 680);
+      c.restore();
+      const dissolve = Math.max(0.855 * (1 - bloom), smooth(scroll / 0.93));
+      if (dissolve > 0) wash(c, dissolve);
+      c.restore();
+
+      // Only repaint while ink or scroll progress is changing.
+      if (scroll !== target || force >= 0.01 || drops.length || bloom < 1)
+        wake();
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    if (motion) window.addEventListener("scroll", wake, { passive: true });
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("click", splash);
+    ready.then((mask) => {
+      wash = mask;
+      if (done) return;
+      start = performance.now();
+      if (window.scrollY > 0) {
+        start -= 5000;
+        scroll = clamp(window.scrollY / height) * 0.999;
+      }
+      wake();
+    });
+    return () => {
+      done = true;
+      window.removeEventListener("scroll", wake);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", resize);
+      canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("click", splash);
+    };
+  }, [intro, active, motion, loop]);
+  return (
+    <div className={intro ? "test preparing" : "test visible"}>
+      <canvas
+        ref={ref}
+        aria-label="Mayukh Jain. Move to distort the ink. Click to splash."
+      />
+      <div className="signature">
+        <h1>Mayukh Jain</h1>
+        <strong>AI/ML Engineer &amp; Cloud Architect</strong>
+        <p>One developer. Multiple universes.</p>
+      </div>
+      <div className="inktools">
+        <button onClick={replay}>
+          <RotateCcw size={14} /> Replay intro
+        </button>
+        <span>Move to distort &middot; Click to splash</span>
+        <ResumeLink />
+        <a href="#about">
+          Explore <ArrowDown size={16} />
+        </a>
+      </div>
+    </div>
+  );
+}

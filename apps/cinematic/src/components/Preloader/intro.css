@@ -1,0 +1,100 @@
+﻿.intro {
+  position: fixed;
+  inset: 0;
+  background: #030303;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+.intro button {
+  position: absolute;
+  bottom: 5vh;
+  right: 5vw;
+  width: auto;
+  padding: 0 18px;
+  font: 14px Arial;
+}
+.titles {
+  width: 100%;
+  max-height: 90svh;
+  animation: roll 4.6s both;
+}
+.ink {
+  fill: #090909;
+  animation: ink 1.7s both;
+}
+.blue {
+  fill: #5976c6;
+}
+.intro-paper {
+  fill: #f3f2ee;
+}
+.wipe.blue {
+  animation: cobalt 1.7s both;
+}
+.wipe.intro-paper {
+  animation: ivory 1.7s both;
+}
+.reveal {
+  animation: reveal 4.6s both;
+}
+@keyframes ink {
+  0% {
+    transform: translateX(400px);
+  }
+  45% {
+    transform: translateX(-125px);
+  }
+  100% {
+    transform: translateX(-370px);
+  }
+}
+@keyframes cobalt {
+  0% {
+    transform: translateX(-480px);
+  }
+  36%,
+  55% {
+    transform: translateX(160px);
+  }
+  100% {
+    transform: translateX(-500px);
+  }
+}
+@keyframes ivory {
+  0% {
+    transform: translateX(520px);
+  }
+  40%,
+  55% {
+    transform: translateX(94px);
+  }
+  100% {
+    transform: translateX(-135px);
+  }
+}
+@keyframes reveal {
+  0%,
+  28% {
+    transform: translateX(1220px);
+  }
+  48% {
+    transform: translateX(0);
+  }
+  85% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-1220px);
+  }
+}
+@keyframes roll {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  94% {
+    opacity: 1;
+  }
+}

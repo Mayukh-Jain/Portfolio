@@ -1,0 +1,139 @@
+{
+  "about": {
+    "profile": {
+      "detail": "Bhopal, India",
+      "title": "Profile",
+      "text": "I’m Mayukh Jain, an AI/ML engineer and cloud architect. I build retrieval systems and deploy machine learning applications in the cloud."
+    },
+    "education": {
+      "detail": "2023 – 2027",
+      "title": "Education",
+      "text": "B.Tech in Computer Science and Engineering at VIT Bhopal University, specializing in Cloud Computing and Automation. CGPA 8.46/10."
+    },
+    "credentials": {
+      "detail": "Credentials",
+      "title": "Certificates",
+      "text": "AWS Certified Solutions Architect – Associate and Microsoft Certified Azure Data Fundamentals.",
+      "url": "https://www.credly.com/users/mayukh-jain.4c6b99fe/badges"
+    }
+  },
+  "skills": [
+    {
+      "category": "Machine learning",
+      "name": "AI & GenAI",
+      "items": "LangChain, RAG, TensorFlow, PyTorch, scikit-learn, OpenCV, Hugging Face and OCR."
+    },
+    {
+      "category": "Infrastructure",
+      "name": "Cloud",
+      "items": "AWS, Azure, Docker, Kubernetes, Terraform, MLflow, CI/CD and Vercel."
+    },
+    {
+      "category": "Languages & databases",
+      "name": "Code & data",
+      "items": "Python, C++, JavaScript, Java, PostgreSQL, MongoDB, FAISS and Chroma."
+    },
+    {
+      "category": "Frameworks",
+      "name": "Web & APIs",
+      "items": "React, FastAPI, Next.js, Flask, Tailwind CSS and Streamlit."
+    }
+  ],
+  "projects": [
+    {
+      "category": "EdTech Platform",
+      "name": "Academia.AI",
+      "description": "Turn academic PDFs into courses, conversations and podcast audio with RAG and Gemini.",
+      "demo": "https://academia-ai-nu.vercel.app/",
+      "repo": "https://github.com/Mayukh-Jain/Academia.ai",
+      "image": "Academia",
+      "tools": "Python · React · FastAPI · Supabase · RAG · Docker",
+      "elements": ["Py", "Re", "Fa", "Rg", "Sb", "Dk", "Pg", "Et"]
+    },
+    {
+      "category": "AI Recommendation System",
+      "name": "Cine Ai",
+      "description": "Search over 10,000 movie embeddings by meaning with Qdrant and FastAPI.",
+      "demo": "https://cine-ai-vert.vercel.app/",
+      "repo": "https://github.com/Mayukh-Jain/Cine-Ai",
+      "image": "cineai",
+      "tools": "React · FastAPI · Qdrant · RAG · TMDB",
+      "elements": ["Re", "Fa", "Rg", "Qd", "Tm"]
+    },
+    {
+      "category": "Agri-Tech Platform",
+      "name": "Leaf Compass",
+      "description": "Diagnose crop diseases across 38 classes with convolutional neural networks.",
+      "demo": "https://leafcompass.vercel.app/",
+      "repo": "https://github.com/Mayukh-Jain/Leaf-Compass",
+      "image": "leafcompass",
+      "tools": "Python · TensorFlow · FastAPI · React",
+      "elements": ["Re", "Py", "Fa", "Tf", "Sk"]
+    },
+    {
+      "category": "Legal Intelligence",
+      "name": "NYAYA.AI",
+      "description": "Explore the Bharatiya Nyaya Sanhita and search over 15,000 legal precedents.",
+      "demo": "https://samvidhan-ai-psi.vercel.app/",
+      "repo": "https://github.com/Mayukh-Jain/Nyaya.AI",
+      "image": "nyaya",
+      "tools": "Llama 3 · Pinecone · FastAPI · Docker",
+      "elements": ["Fa", "Rg", "Lm", "Dk", "Vc", "Pc"]
+    },
+    {
+      "category": "Code Visualisation",
+      "name": "ASTraFlow",
+      "description": "Convert Python, JavaScript and C++ into interactive flowcharts using syntax trees.",
+      "demo": "https://astra-flow-rho.vercel.app/",
+      "repo": "https://github.com/Mayukh-Jain/ASTraFlow",
+      "image": "astraflow",
+      "tools": "Tree-sitter · React Flow · FastAPI · Monaco",
+      "elements": ["Re", "Fa", "As", "Ts", "Mo"]
+    },
+    {
+      "category": "Predictive Analytics",
+      "name": "Flood Prediction",
+      "description": "Estimate flood risk with machine learning and live weather data.",
+      "demo": "https://flood-prediction-app-05sz.onrender.com/",
+      "repo": "https://github.com/Mayukh-Jain/Flood_Prediction_App",
+      "image": "flood",
+      "tools": "Python · Flask · Streamlit · scikit-learn",
+      "elements": ["Fl", "St", "Rf", "Sk", "Py", "Ow"]
+    },
+    {
+      "category": "Motion Design & Storytelling UI",
+      "name": "SoulScript",
+      "description": "Turn memories into interactive digital gifts with Framer Motion and canvas animations.",
+      "demo": "https://soulscript-six.vercel.app/",
+      "repo": "https://github.com/Mayukh-Jain/SoulScript",
+      "image": "soulscript",
+      "tools": "React · Tailwind CSS · Framer Motion · Canvas",
+      "elements": ["Re", "Tw", "Fm"]
+    }
+  ],
+  "experience": {
+    "fellowship": {
+      "title": "IIT Bombay",
+      "role": "FOSSEE Summer Fellow",
+      "date": "Apr – Jul 2026",
+      "marker": "Jul 2026",
+      "text": "As a FOSSEE Summer Fellow, I separated Osdag’s steel design engine from its GUI and built headless 3D rendering for PDF reports."
+    },
+    "openSource": {
+      "title": "Open source",
+      "role": "Merged contributions",
+      "date": "May 2026",
+      "marker": "May 2026",
+      "text": "I added PDF exports for teachers in DoubtDesk and improved accessibility across Sahidawa India. Both pull requests were merged.",
+      "doubtDesk": "https://github.com/knoxiboy/DoubtDesk/pull/59",
+      "sahidawa": "https://github.com/RatLoopz/sahidawa-india/pull/59"
+    },
+    "club": {
+      "title": "TechnoMech Club",
+      "role": "Technical team member",
+      "date": "Aug 2024 – Feb 2026",
+      "marker": "Aug 2024",
+      "text": "As a technical team member, I mentored 50+ students in Python and data structures and helped run three hackathons for 200+ participants."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="google-site-verification" content="5CERh6uEzXFpp4g_8OZ2ifM2pjFmeozSqmwLLQNSYGc" />
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/webp" href="/classic/logo.webp" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var raw = sessionStorage.getItem("mj_directors_cut_transition");
+          if (!raw) return;
+          var d = JSON.parse(raw);
+          if (d && d.to === "classic" && Date.now() - d.timestamp < 10000) {
+            document.documentElement.setAttribute("data-dc-incoming", "1");
+            document.documentElement.style.background = "#0b0b0a";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Mayukh Jain — Classic Portfolio</title>
+    <meta name="description" content="Mayukh Jain — Classic Portfolio. AI/ML Engineer & Cloud Architect specializing in RAG systems, MLOps, and cloud-native deployment. View projects, experience, and contact." />
+    <link rel="canonical" href="https://mayukhjain.vercel.app/classic/" />
+    <meta property="og:title" content="Mayukh Jain — Classic Portfolio" />
+    <meta property="og:description" content="Building production-grade AI systems with RAG, LLMs, Docker, and AWS." />
+    <meta property="og:url" content="https://mayukhjain.vercel.app/classic/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:image" content="https://mayukhjain.vercel.app/mayukh-jain.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mayukh Jain — Classic Portfolio" />
+    <meta name="twitter:description" content="AI/ML Engineer & Cloud Architect — traditional developer overview." />
+    <meta name="twitter:image" content="https://mayukhjain.vercel.app/mayukh-jain.jpg" />
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://mayukhjain.vercel.app/classic/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://mayukhjain.vercel.app/#mayukh-jain",
+          "name": "Mayukh Jain",
+          "url": "https://mayukhjain.vercel.app/",
+          "jobTitle": "AI/ML Engineer & Cloud Architect",
+          "image": "https://mayukhjain.vercel.app/mayukh-jain.jpg",
+          "sameAs": [
+            "https://github.com/Mayukh-Jain",
+            "https://www.linkedin.com/in/mayukh-jain-b4732128a"
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

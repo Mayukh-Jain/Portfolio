@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.vercel/
+
+# Local source archives (kept out of git)
+/archive/
+/artwork/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Playwright test artifacts
+playwright-report/
+test-results/

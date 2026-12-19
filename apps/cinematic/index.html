@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+      (function () {
+        try {
+          var raw = sessionStorage.getItem("mj_directors_cut_transition");
+          if (!raw) return;
+          var d = JSON.parse(raw);
+          if (d && d.to === "cinematic" && Date.now() - d.timestamp < 10000) {
+            document.documentElement.setAttribute("data-dc-incoming", "1");
+            document.documentElement.style.background = "#0b0b0a";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Mayukh Jain — AI/ML Engineer &amp; Cloud Architect</title>
+    <meta
+      name="description"
+      content="Explore Mayukh Jain's cinematic developer portfolio featuring AI applications, machine learning, cloud architecture, open-source contributions and his IIT Bombay FOSSEE fellowship."
+    />
+    <link rel="canonical" href="__SITE__/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Mayukh Jain" />
+    <meta
+      property="og:title"
+      content="Mayukh Jain — AI/ML Engineer &amp; Cloud Architect"
+    />
+    <meta
+      property="og:description"
+      content="One developer. Multiple universes. Explore Mayukh’s AI projects, cloud architecture, open-source work and IIT Bombay FOSSEE fellowship."
+    />
+    <meta property="og:url" content="__SITE__/" />
+    <meta property="og:image" content="__SITE__/mayukh-jain.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mayukh Jain’s silhouette in a symmetrical inkblot. AI/ML Engineer &amp; Cloud Architect. One developer. Multiple universes."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Mayukh Jain — AI/ML Engineer &amp; Cloud Architect"
+    />
+    <meta
+      name="twitter:description"
+      content="One developer. Multiple universes. Explore Mayukh’s cinematic portfolio."
+    />
+    <meta name="twitter:image" content="__SITE__/mayukh-jain.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Mayukh Jain’s inkblot silhouette and professional title on textured paper."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "__SITE__/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "__SITE__/#mayukh-jain",
+          "name": "Mayukh Jain",
+          "url": "__SITE__/",
+          "jobTitle": "AI/ML Engineer & Cloud Architect",
+          "image": "__SITE__/mayukh-jain.jpg",
+          "knowsAbout": [
+            "Machine learning",
+            "Cloud architecture",
+            "Retrieval-augmented generation"
+          ],
+          "sameAs": [
+            "https://github.com/Mayukh-Jain",
+            "https://www.linkedin.com/in/mayukh-jain-b4732128a"
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <main>
+        <h1>Mayukh Jain — AI/ML Engineer &amp; Cloud Architect</h1>
+        <p>One developer. Multiple universes.</p>
+        <p>
+          I build AI applications and deploy machine learning systems in the
+          cloud. My projects include Academia.AI for learning from PDFs and Cine
+          Ai for semantic movie search.
+        </p>
+        <p>
+          During my FOSSEE fellowship at IIT Bombay, I built headless 3D
+          rendering for Osdag reports. I’ve also contributed to DoubtDesk and
+          Sahidawa India.
+        </p>
+        <a href="/MayukhJain.pdf" download>Download résumé ↗</a>
+        <a href="https://github.com/Mayukh-Jain">GitHub</a>
+        <a href="mailto:jainmayukh@gmail.com">Email</a>
+      </main>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

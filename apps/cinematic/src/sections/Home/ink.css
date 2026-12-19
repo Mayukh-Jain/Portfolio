@@ -1,0 +1,207 @@
+section#home {
+  padding: 0;
+  display: block;
+  background: radial-gradient(ellipse, #faf6ec, #e6dfcd);
+}
+.current0 footer {
+  display: none;
+}
+#home:after {
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+}
+.test,
+.test canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.test canvas {
+  cursor: crosshair;
+}
+#home .signature h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+.signature {
+  position: absolute;
+  top: 82%;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+.signature strong,
+.inktools {
+  font: 12px monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.signature p {
+  font: italic 21px Georgia;
+  max-width: none;
+  margin: 9px 0;
+}
+.inktools {
+  position: absolute;
+  bottom: 4%;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.inktools button,
+.inktools a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.inktools span {
+  font-size: 10px;
+  color: #66594c;
+}
+@media (max-width: 760px) {
+  .signature {
+    top: 72%;
+  }
+  .signature strong {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .signature p {
+    font-size: 18px;
+  }
+  .inktools span {
+    position: absolute;
+    width: 100%;
+    bottom: 7vh;
+    text-align: center;
+    font-size: 9px;
+  }
+}
+@media (max-height: 550px) {
+  .signature {
+    top: 79%;
+  }
+  .signature p {
+    font-size: 15px;
+    margin: 3px;
+  }
+  .inktools span {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 7/10) {
+  .signature {
+    top: 81%;
+  }
+  .inktools span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: none;
+  }
+  section#home {
+    overflow: visible;
+    z-index: 2;
+    pointer-events: none;
+    background: transparent;
+  }
+  #home:after {
+    display: none;
+  }
+  .test {
+    position: fixed;
+    inset: 0;
+    height: 100svh;
+    pointer-events: none;
+    opacity: var(--paper, 1);
+  }
+  .test:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse, #faf6ec, #e6dfcd);
+    z-index: -1;
+  }
+  .current0 .test canvas,
+  .current0 .inktools {
+    pointer-events: auto;
+  }
+  .signature,
+  .inktools {
+    opacity: var(--caption, 1);
+  }
+  #about {
+    overflow: visible;
+    background: none;
+  }
+  #about:after {
+    display: none;
+  }
+  /* The board stays pinned through Home and leaves with About. */
+  #about .boardTrack {
+    position: absolute;
+    inset: -100svh 0 0;
+  }
+  #about .boardTrack .caseScene {
+    position: sticky;
+    inset: 0 auto auto;
+    height: 100svh;
+  }
+  .current0 .caseScene {
+    pointer-events: none;
+  }
+}
+.app:not(.current0):not(.current1) .test {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .test:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.32;
+    mix-blend-mode: multiply;
+    background: url("data:image/svg+xml,%3Csvg width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.83' numOctaves='3'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' d='M0 0H160V160H0z'/%3E%3C/svg%3E");
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: uncover 1s 3.6s ease-in-out both;
+  }
+  @keyframes uncover {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  .preparing .signature,
+  .preparing .inktools {
+    visibility: hidden;
+  }
+  .visible .signature,
+  .visible .inktools {
+    animation: inkCaption 0.85s 1.05s backwards;
+  }
+  .visible .inktools {
+    animation-delay: 1.35s;
+  }
+  @keyframes inkCaption {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+  }
+}

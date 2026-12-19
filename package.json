@@ -1,0 +1,36 @@
+{
+  "name": "mayukh-jain-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The Director's Cut — Mayukh Jain's dual-edition portfolio monorepo (Cinematic & Classic Editions)",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:cinematic": "npm run dev --workspace=@portfolio/cinematic",
+    "dev:classic": "npm run dev --workspace=@portfolio/classic",
+    "build": "node scripts/build.mjs",
+    "build:cinematic": "npm run build --workspace=@portfolio/cinematic",
+    "build:classic": "npm run build --workspace=@portfolio/classic",
+    "preview": "node scripts/preview.mjs",
+    "test": "npm test --workspace=@portfolio/cinematic && node --test tests/edition-switcher.test.js",
+    "test:e2e": "node tests/edition-switching.spec.js",
+    "format:check": "npm run format:check --workspace=@portfolio/cinematic",
+    "generate:previews": "node scripts/generate-previews.mjs",
+    "verify": "node scripts/verify-build.mjs"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mayukh-Jain/Portfolio.git"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
