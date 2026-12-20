@@ -28,6 +28,15 @@ section#home {
   clip-path: inset(50%);
   margin: 0;
 }
+#home .inkFallback h1 {
+  width: 100%;
+  height: auto;
+  clip-path: none;
+  top: -32svh;
+  transform: translateY(-50%);
+  font: min(15vw, 20svh) Anton, Impact, sans-serif;
+  text-transform: uppercase;
+}
 .signature {
   position: absolute;
   top: 82%;

@@ -1,5 +1,5 @@
 import ResumeLink from "../../components/ResumeLink";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RotateCcw, ArrowDown } from "lucide-react";
 import { outline } from "../../components/Figure";
 import src from "../../assets/artwork/ink.webp";
@@ -67,21 +67,23 @@ const sheet = document.createElement("canvas");
 sheet.width = 1200;
 sheet.height = 800;
 const g = sheet.getContext("2d");
-const ready = Promise.all([
-  picture.decode(),
-  document.fonts.load("132px Anton"),
-]).then(() => {
-  g.drawImage(picture, 0, 0, 1200, 800);
-  const pixels = g.getImageData(0, 0, 1200, 800),
-    data = pixels.data;
-  for (let i = 0; i < data.length; i += 4) {
-    data[i + 3] = 255 - data[i];
-    data[i] = data[i + 1] = data[i + 2] = 9;
-  }
-  g.putImageData(pixels, 0, 0);
-  return makeWash();
-});
+const fontReady = document.fonts.load("132px Anton").catch(() => null);
+const ready = picture
+  .decode()
+  .then(() => {
+    g.drawImage(picture, 0, 0, 1200, 800);
+    const pixels = g.getImageData(0, 0, 1200, 800),
+      data = pixels.data;
+    for (let i = 0; i < data.length; i += 4) {
+      data[i + 3] = 255 - data[i];
+      data[i] = data[i + 1] = data[i + 2] = 9;
+    }
+    g.putImageData(pixels, 0, 0);
+    return makeWash();
+  })
+  .catch(() => null);
 export default function Ink({ intro, replay, motion, active, loop }) {
+  const [fallback, setFallback] = useState(false);
   const ref = useRef();
   useEffect(() => {
     if (intro) {
@@ -109,7 +111,7 @@ export default function Ink({ intro, replay, motion, active, loop }) {
     const home = stage.parentElement;
     const board = home.nextElementSibling.querySelector(".caseScene");
     function wake() {
-      if (!done && wash && frame === null) frame = requestAnimationFrame(draw);
+      if (!done && frame === null) frame = requestAnimationFrame(draw);
     }
     function resize() {
       wake();
@@ -129,6 +131,7 @@ export default function Ink({ intro, replay, motion, active, loop }) {
       size = Math.min(width * 0.97, height * 1.01);
     }
     function move(e) {
+      if (!wash) return;
       const rect = canvas.getBoundingClientRect();
       x = (Math.abs(e.clientX - width / 2) / size) * 1200;
       y = ((e.clientY - rect.top - height * 0.46) / size) * 1200;
@@ -136,6 +139,7 @@ export default function Ink({ intro, replay, motion, active, loop }) {
       wake();
     }
     function splash(e) {
+      if (!wash) return;
       move(e);
       const created = performance.now();
       for (let i = 0; i < 46; i++) {
@@ -173,6 +177,11 @@ export default function Ink({ intro, replay, motion, active, loop }) {
         stage.style.setProperty("--paper", 1 - smooth((scroll - 0.21) / 0.75));
       }
       last = now;
+      // Keep the About transition working even if the artwork never arrives.
+      if (!wash) {
+        if (scroll !== target) wake();
+        return;
+      }
       const t = motion ? (now - start) / 1000 : 5;
       const bloom = smooth(t / 2.65),
         reveal = smooth((t - 0.22) / 1.6);
@@ -241,7 +250,7 @@ export default function Ink({ intro, replay, motion, active, loop }) {
       c.ellipse(0, 42, 415, 115, 0, 0, Math.PI * 2);
       c.fill();
       c.globalCompositeOperation = "destination-out";
-      c.font = "132px Anton";
+      c.font = "132px Anton, Impact, sans-serif";
       c.textAlign = "center";
       c.fillText("MAYUKH JAIN", 0, 99, 680);
       c.restore();
@@ -258,9 +267,14 @@ export default function Ink({ intro, replay, motion, active, loop }) {
     if (motion) window.addEventListener("scroll", wake, { passive: true });
     canvas.addEventListener("pointermove", move);
     canvas.addEventListener("click", splash);
+    const timeout = setTimeout(() => setFallback(true), 1000);
     ready.then((mask) => {
-      wash = mask;
       if (done) return;
+      clearTimeout(timeout);
+      setFallback(!mask);
+      if (!mask) return;
+      wash = mask;
+      fontReady.then(wake);
       start = performance.now();
       if (window.scrollY > 0) {
         start -= 5000;
@@ -270,6 +284,7 @@ export default function Ink({ intro, replay, motion, active, loop }) {
     });
     return () => {
       done = true;
+      clearTimeout(timeout);
       window.removeEventListener("scroll", wake);
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
@@ -281,9 +296,10 @@ export default function Ink({ intro, replay, motion, active, loop }) {
     <div className={intro ? "test preparing" : "test visible"}>
       <canvas
         ref={ref}
+        aria-hidden={fallback}
         aria-label="Mayukh Jain. Move to distort the ink. Click to splash."
       />
-      <div className="signature">
+      <div className={fallback ? "signature inkFallback" : "signature"}>
         <h1>Mayukh Jain</h1>
         <strong>AI/ML Engineer &amp; Cloud Architect</strong>
         <p>One developer. Multiple universes.</p>
@@ -292,7 +308,7 @@ export default function Ink({ intro, replay, motion, active, loop }) {
         <button onClick={replay}>
           <RotateCcw size={14} /> Replay intro
         </button>
-        <span>Move to distort &middot; Click to splash</span>
+        {!fallback && <span>Move to distort &middot; Click to splash</span>}
         <ResumeLink />
         <a href="#about">
           Explore <ArrowDown size={16} />

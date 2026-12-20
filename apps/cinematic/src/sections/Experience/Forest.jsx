@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { Blackboard, Construction } from "./Blackboard";
 import profile from "../../data/profile.json";
 import "./forest.css";
+import Fellowship from "./Fellowship";
 
 const entries = Object.values(profile.experience);
 const knots = [
@@ -12,6 +13,31 @@ const knots = [
 ];
 // Three equal circular arcs meeting at the vertices of an equilateral triangle.
 const arc = "M250 50 A185 185 0 0 0 435 370";
+
+// Both sections scroll together, so measure the endpoints only on layout refresh.
+function alignWire(section) {
+  const wire = section.querySelector(".wire");
+  const row = document.querySelector("#contact .wireRow path");
+  const transform = wire.getScreenCTM();
+  if (!row || !transform?.a || !transform.d) return;
+  const toSeam = transform.inverse();
+  const node = section
+    .querySelector(".timepoint:nth-of-type(2)")
+    .getBoundingClientRect();
+  const start = new DOMPoint(
+    node.x + node.width / 2,
+    node.y + node.height / 2,
+  ).matrixTransform(toSeam);
+  const end = row
+    .getPointAtLength(row.getTotalLength())
+    .matrixTransform(row.getScreenCTM())
+    .matrixTransform(toSeam);
+  wire.setAttribute(
+    "d",
+    `M${start.x} ${start.y} C${start.x + 145} ${start.y + 160} 530 1900 534 2000 S${end.x - 90} ${end.y - 30} ${end.x} ${end.y}`,
+  );
+}
+
 export default function Forest({ motion, onExploreTimeline }) {
   const [index, choose] = useState(0);
   const [pulse, setPulse] = useState(null);
@@ -45,6 +71,7 @@ export default function Forest({ motion, onExploreTimeline }) {
           start: "top bottom",
           end: "bottom top",
           scrub: 0.24,
+          onRefresh: () => alignWire(section),
         },
       });
       tl.fromTo(
@@ -53,6 +80,17 @@ export default function Forest({ motion, onExploreTimeline }) {
         { scale: 1, opacity: 1, duration: 0.88 },
         0,
       )
+        .fromTo(
+          ".filmLeader",
+          { opacity: 0, attr: { "stroke-dashoffset": 0 } },
+          { opacity: 1, attr: { "stroke-dashoffset": -0.08 }, duration: 0.22 },
+          0.03,
+        )
+        .to(
+          ".filmLeader",
+          { opacity: 0, attr: { "stroke-dashoffset": -0.25 }, duration: 0.32 },
+          0.25,
+        )
         .fromTo(
           ".filament",
           { attr: { "stroke-dashoffset": 1 } },
@@ -84,14 +122,18 @@ export default function Forest({ motion, onExploreTimeline }) {
           },
           0.67,
         )
-        .to(".knot", { color: "#fc352d", duration: 0.35 }, 1.02)
+        .to(".knot", { color: "#fc352d", duration: 0.4 }, 1.12)
         .to(".forest-copy", { opacity: 0, y: -38, duration: 0.38 }, 1.09)
 
         .to(".slate", { opacity: 0.12, scale: 1.12, duration: 0.68 }, 1.22)
         .fromTo(
           ".wire",
-          { attr: { "stroke-dashoffset": 1 } },
-          { attr: { "stroke-dashoffset": 0 }, duration: 0.47 },
+          { attr: { "stroke-dashoffset": 1 }, stroke: "#f9cc78" },
+          {
+            attr: { "stroke-dashoffset": 0 },
+            stroke: "#ff423a",
+            duration: 0.57,
+          },
           1.08,
         )
         .to(".wire", { opacity: 0, duration: 0.35 }, 1.65);
@@ -118,17 +160,29 @@ export default function Forest({ motion, onExploreTimeline }) {
         viewBox="0 0 1000 3000"
         preserveAspectRatio="none"
       >
-        <path
-          className="filament"
-          pathLength="1"
-          stroke="#f9cc78"
-          d="M720 490c-70 -50 -99 95 0 100s128 -177 -13 -228C471 277 372 639 557 768S912 951 728 1190"
-        />
+        <defs>
+          <path
+            id="reelPath"
+            pathLength="1"
+            d="M240 825C365 850 555 965 705 881C832 810 670 720 604 804C532 900 678 952 717 866C746 797 641 797 655 850C673 905 912 951 728 1190"
+          />
+        </defs>
+        <g className="filmLeader">
+          <use href="#reelPath" stroke="#18130e" strokeWidth="25" />
+          <use
+            href="#reelPath"
+            stroke="#f9dcab"
+            strokeWidth="16"
+            strokeDasharray=".003 .009"
+          />
+          <use href="#reelPath" stroke="#18130e" strokeWidth="10" />
+        </g>
+        <use href="#reelPath" className="filament" stroke="#f9cc78" />
         <path
           className="wire"
           pathLength="1"
           stroke="#f63531"
-          d="M810 1640C988 1800 530 1930 534 2090S298 2180 408 2380"
+          d="M810 1640C988 1800 530 1930 534 2090S298 2180 408 2380Q240 2480 76 2380"
         />
       </svg>
       <div ref={scene} className="forest">
@@ -144,6 +198,7 @@ export default function Forest({ motion, onExploreTimeline }) {
             <strong>{role}</strong>
             <time>{date}</time>
             <p>{text}</p>
+            {entries[index].work && <Fellowship entry={entries[index]} />}
             {doubtDesk && (
               <div className="pulls">
                 <a href={doubtDesk} target="_blank" rel="noreferrer">

@@ -3,7 +3,8 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig } from "vite";
+import { siteMetadata } from "../../scripts/site.mjs";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -122,21 +123,13 @@ function serveClassicEdition() {
   };
 }
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd());
-  const origin = new URL(env.VITE_SITE_URL || "https://mayukhjain.vercel.app")
-    .origin;
+export default defineConfig(() => {
   return {
     plugins: [
       react(),
       serveSharedPreviews(),
       serveClassicEdition(),
-      {
-        name: "portfolio-origin",
-        transformIndexHtml(html) {
-          return html.replaceAll("__SITE__", origin);
-        },
-      },
+      siteMetadata(),
     ],
   };
 });

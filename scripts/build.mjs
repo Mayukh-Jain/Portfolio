@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { generateSitemap } from "./sitemap.mjs";
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,6 +49,8 @@ if (existsSync(previewsSrc)) {
 } else {
   console.warn("[build] Warning: shared/previews/ directory not found.");
 }
+
+generateSitemap(distDir);
 
 // Also verify the assembled build right away.
 const verify = spawnSync(process.execPath, [path.join(root, "scripts", "verify-build.mjs")], {

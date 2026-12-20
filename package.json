@@ -16,7 +16,7 @@
     "build:cinematic": "npm run build --workspace=@portfolio/cinematic",
     "build:classic": "npm run build --workspace=@portfolio/classic",
     "preview": "node scripts/preview.mjs",
-    "test": "npm test --workspace=@portfolio/cinematic && node --test tests/edition-switcher.test.js",
+    "test": "npm test --workspace=@portfolio/cinematic && node --test tests/edition-switcher.test.js tests/sitemap.test.js",
     "test:e2e": "node tests/edition-switching.spec.js",
     "format:check": "npm run format:check --workspace=@portfolio/cinematic",
     "generate:previews": "node scripts/generate-previews.mjs",

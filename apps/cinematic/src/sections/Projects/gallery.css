@@ -17,6 +17,42 @@ section#projects {
   max-width: 1600px;
   margin: auto;
 }
+.vapourSpiral {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    transparent 29%,
+    #132619bb 45%,
+    #23301b 50%,
+    #bf4122bb 57%,
+    transparent 73%
+  );
+}
+.vapourSpiral svg {
+  width: min(74vw, 82svh);
+  mask-image: linear-gradient(90deg, transparent, black 40%);
+}
+.vapourSpiral:before {
+  content: "";
+  position: absolute;
+  inset: 24% 0;
+  background: url(../../assets/artwork/mist.svg) center/100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, black, transparent);
+  opacity: 0.68;
+}
+@media (max-width: 760px), (max-height: 520px) {
+  .vapourSpiral:before {
+    display: none;
+  }
+  .vapourSpiral svg {
+    width: min(84vw, 54svh);
+  }
+}
 .spread {
   display: grid;
   grid-template-columns: 40% 55%;

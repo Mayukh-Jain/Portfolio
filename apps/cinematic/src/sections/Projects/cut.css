@@ -1,0 +1,223 @@
+.gallery .external {
+  gap: clamp(9px, 1.25vw, 19px);
+  white-space: nowrap;
+}
+.cutTrigger {
+  color: #972619;
+  min-height: 34px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cutTrigger:hover {
+  color: #211e19;
+}
+@media (max-width: 980px) {
+  .gallery .external {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .gallery .external a:first-child {
+    padding: 9px;
+  }
+  .gallery .external a {
+    gap: 2px;
+  }
+}
+@media (max-width: 360px),
+  (max-aspect-ratio: 4/3) and (orientation: landscape) {
+  .gallery .external a svg {
+    display: none;
+  }
+  .gallery .external {
+    gap: 8px;
+    font-size: 11px;
+  }
+}
+.cut {
+  --red: #a02716;
+  width: min(820px, 94vw);
+  max-height: 91dvh;
+  padding: 0;
+  border: 0;
+  background: #fff0d0;
+  color: #231c16;
+  overscroll-behavior: contain;
+  scrollbar-color: #ad3622 #f3dfbb;
+  box-shadow: 0 24px 90px #0008;
+}
+.cut::backdrop {
+  background: #100c09db;
+}
+.cutBar,
+.cut small {
+  font: bold 12px/1.4 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.cutBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 2% 3px 5%;
+  background: #211c18;
+  color: #fff0d0;
+  border-bottom: 4px solid #d54124;
+}
+.cutBar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.cutPage {
+  padding: 4% 6% 6%;
+}
+.cutTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid;
+  padding-bottom: 20px;
+}
+.cutTitle img {
+  width: 26%;
+  border: 5px solid #211c18;
+  transform: rotate(3deg);
+}
+.cut h2 {
+  font:
+    normal clamp(34px, 6vw, 66px)/1.1 Anton,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+.cut small {
+  color: var(--red);
+}
+.cut h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font:
+    bold clamp(19px, 3vw, 25px)/1.2 Georgia,
+    serif;
+  margin: 26px 0 9px;
+}
+.cut h3 small {
+  flex: none;
+  width: 56px;
+}
+.cut p {
+  font:
+    16px/1.55 Arial,
+    sans-serif;
+  margin: 0;
+  max-width: 70ch;
+}
+.cutDiagram {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: #221e1a;
+  color: #fff0d0;
+}
+.cutDiagram ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cutDiagram li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 13px/1.35 monospace;
+  border: 1px solid #ad9975;
+  padding: 10px 4px;
+}
+.cutDiagram li:last-child {
+  background: #ffe5ad;
+  color: #211c18;
+  font-weight: bold;
+}
+.cutDiagram svg {
+  position: absolute;
+  left: -21px;
+  color: #ff8663;
+}
+.cutSources {
+  display: grid;
+  gap: 8px;
+  margin: 26px 0;
+  padding-top: 18px;
+  border-top: 1px dashed;
+}
+.cutSources a {
+  font: 13px/1.5 monospace;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cutActions {
+  display: flex;
+  gap: 10px;
+}
+.cutActions a {
+  padding: 14px 12px;
+  background: #211c18;
+  color: #fff0d0;
+  font: bold 14px Arial;
+}
+.cutActions a:hover,
+.cutBar button:hover {
+  background: var(--red);
+}
+@media (max-width: 620px) {
+  .cutTitle img {
+    display: none;
+  }
+  .cutDiagram {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+  .cutDiagram:has(ol:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 5px;
+    padding-inline: 5px;
+  }
+  .cutDiagram ol {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+  }
+  .cutDiagram li {
+    font: 12px/1.25 Arial;
+    overflow-wrap: anywhere;
+  }
+  .cutDiagram svg {
+    top: -21px;
+    left: calc(50% - 8px);
+    transform: rotate(90deg);
+  }
+  .cutBar,
+  .cut small {
+    font-size: 10px;
+  }
+  .cutPage {
+    padding: 20px 5%;
+  }
+  .cut h3 small {
+    width: 44px;
+  }
+  .cutActions a {
+    font-size: 12px;
+  }
+}

@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { routes } from "./sitemap.mjs";
+import { siteOrigin } from "./site.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -34,6 +36,20 @@ for (const rel of requiredFiles) {
   } else {
     const kb = (statSync(full).size / 1024).toFixed(1);
     console.log(`  OK: dist/${rel} (${kb} KB)`);
+  }
+}
+
+const origin = siteOrigin();
+const sitemap = readFileSync(path.join(distDir, "sitemap.xml"), "utf8");
+const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+if (locations.length !== routes.length || !readFileSync(path.join(distDir, "robots.txt"), "utf8").includes(`Sitemap: ${origin}/sitemap.xml`)) {
+  throw new Error("Sitemap or robots.txt does not match the production routes");
+}
+for (const { href } of routes) {
+  const html = readFileSync(path.join(distDir, href, "index.html"), "utf8");
+  const canonical = origin + href;
+  if (!locations.includes(canonical) || !html.includes(`rel="canonical" href="${canonical}"`)) {
+    throw new Error(`Missing or inconsistent canonical URL: ${canonical}`);
   }
 }
 

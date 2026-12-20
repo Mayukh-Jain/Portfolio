@@ -2,17 +2,32 @@ import gsap from "gsap";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand, X } from "lucide-react";
 import profile from "../../data/profile.json";
+import DirectorsCut from "./DirectorsCut";
 import "./gallery.css";
 const { projects } = profile;
 const image = (i, suffix = "") =>
   "/shots/" + projects[i].image + suffix + ".webp";
 export default function Gallery({ active, request }) {
   const [preview, setPreview] = useState(false);
+  const [cut, setCut] = useState(false);
+  const [nearby, setNearby] = useState(false);
   const [index, pick] = useState(request.id);
   const viewer = useRef(),
     touch = useRef(null);
   const panel = useRef(),
     drag = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNearby(true);
+        observer.disconnect();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(panel.current.parentElement);
+    return () => observer.disconnect();
+  }, []);
   useLayoutEffect(() => {
     const section = panel.current.parentElement;
     const media = gsap.matchMedia();
@@ -26,6 +41,31 @@ export default function Gallery({ active, request }) {
           scrub: 0.28,
         },
       });
+      // The first half of this timeline spans the Skills / Projects boundary.
+      const swirl = panel.current.querySelector(".vapourSpiral");
+      timeline
+        .fromTo(
+          swirl,
+          { yPercent: 50 },
+          { yPercent: -50, duration: 1, ease: "none" },
+          0,
+        )
+        .fromTo(swirl, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.32 }, 0.04)
+        .to(swirl, { autoAlpha: 0, duration: 0.35 }, 0.6)
+        .fromTo(
+          swirl.querySelector("path"),
+          {
+            attr: { "stroke-dashoffset": 1, "stroke-width": 2 },
+            stroke: "#b6d775",
+          },
+          {
+            attr: { "stroke-dashoffset": 0, "stroke-width": 7 },
+            stroke: "#241912",
+            duration: 0.47,
+            ease: "power1.out",
+          },
+          0.08,
+        );
       timeline
         .fromTo(
           section,
@@ -85,7 +125,7 @@ export default function Gallery({ active, request }) {
     pick(request.id);
   }, [request]);
   useEffect(() => {
-    if (!active) return;
+    if (!active || cut) return;
     function onKey(e) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -95,7 +135,7 @@ export default function Gallery({ active, request }) {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active]);
+  }, [active, cut]);
   function end(e) {
     const start = touch.current;
     if (!start) return;
@@ -114,6 +154,16 @@ export default function Gallery({ active, request }) {
       }
       onTouchEnd={end}
     >
+      <div className="vapourSpiral" aria-hidden="true">
+        <svg viewBox="0 0 400 300" fill="none">
+          <path
+            pathLength="1"
+            strokeDasharray="1"
+            strokeWidth="9"
+            d="M0 55C110 15 155 124 225 73C306 13 395 110 336 204C285 286 135 271 119 172C105 79 256 69 280 145C300 212 191 231 179 172C169 125 240 124 236 160C234 179 209 182 206 163"
+          />
+        </svg>
+      </div>
       <div className="spread">
         <article aria-live="polite" key={name}>
           <div className="folio">
@@ -130,6 +180,13 @@ export default function Gallery({ active, request }) {
             <a href={repo} target="_blank" rel="noreferrer">
               GitHub <ArrowUpRight size={16} />
             </a>
+            <button
+              className="cutTrigger"
+              aria-haspopup="dialog"
+              onClick={() => setCut(true)}
+            >
+              Director’s Cut
+            </button>
           </div>
         </article>
         <figure
@@ -147,12 +204,19 @@ export default function Gallery({ active, request }) {
               viewer.current.showModal();
             }}
           >
-            <img
-              key={index}
-              src={image(index, "-card")}
-              alt={name + " homepage"}
-              loading="lazy"
-            />
+            {(nearby || active) && (
+              <img
+                key={index}
+                src={image(index, "-card")}
+                alt={name + " homepage"}
+                decoding="async"
+                onError={({ currentTarget }) => {
+                  const thumbnail = image(index, "-thumb");
+                  if (!currentTarget.src.endsWith(thumbnail))
+                    currentTarget.src = thumbnail;
+                }}
+              />
+            )}
             <Expand size={18} />
           </button>
           <figcaption>
@@ -185,11 +249,19 @@ export default function Gallery({ active, request }) {
             aria-pressed={index === i}
             onClick={() => pick(i)}
           >
-            <img loading="lazy" src={image(i, "-thumb")} alt="" />
+            {(nearby || active) && (
+              <img
+                fetchPriority="low"
+                decoding="async"
+                src={image(i, "-thumb")}
+                alt=""
+              />
+            )}
             <span>{String(i + 1).padStart(2, "0")}</span>
           </button>
         ))}
       </div>
+      {cut && <DirectorsCut index={index} onClose={() => setCut(false)} />}
       <dialog
         ref={viewer}
         onClose={() => setPreview(false)}

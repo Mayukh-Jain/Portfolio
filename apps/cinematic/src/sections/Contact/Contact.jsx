@@ -1,6 +1,7 @@
 import ResumeLink from "../../components/ResumeLink";
 import { useEffect, useRef, useState, useLayoutEffect } from "react";
-import { RotateCcw, Send, Power, ArrowDown } from "lucide-react";
+import { RotateCcw, Send, Power, ArrowDown, Droplet } from "lucide-react";
+import { EDITIONS } from "@portfolio/edition-switcher";
 import gsap from "gsap";
 import "./contact.css";
 
@@ -78,6 +79,30 @@ export default function Contact({ active, motion }) {
           { opacity: 1, y: 0, duration: 0.35 },
           0.65,
         );
+      // Start only once the bottom of the form is visible on short screens.
+      const blackout = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: node.parentElement,
+          start: "bottom bottom",
+          end: "bottom 52%",
+          scrub: true,
+        },
+      });
+      const compact = matchMedia(
+        "(max-width: 760px), (max-height: 520px)",
+      ).matches;
+      blackout
+        .to(
+          compact ? ".wireRow" : ".wireRow i",
+          {
+            filter: "brightness(0.1)",
+            duration: 0.12,
+            stagger: { amount: 0.48, from: "end" },
+          },
+          0,
+        )
+        .to(node, { opacity: 0, duration: 0.62 }, 0.38);
     }, node);
     return () => context.revert();
   }, [motion]);
@@ -249,22 +274,94 @@ export default function Contact({ active, motion }) {
     </div>
   );
 }
-export function Credits({ active, replay }) {
+const classic = EDITIONS.find((edition) => edition.id === "classic");
+
+export function Credits({ active, replay, returnHome, switchEdition, motion }) {
+  const [finished, finish] = useState(false);
+  const [inkPhase, setInkPhase] = useState(null);
+  const end = useRef(null);
+  useEffect(() => {
+    if (!active) {
+      finish(false);
+      setInkPhase((phase) => (phase === "fall" ? null : phase));
+    }
+  }, [active]);
+  const rolling = active && motion && !finished;
   return (
-    <div id="credits" className={active ? "rolling" : ""}>
-      <div className="roll">
-        <small>Written, designed &amp; developed by</small>
+    <div id="credits" className={rolling ? "rolling" : ""}>
+      <div className="roll" onAnimationEnd={() => finish(true)}>
+        <small>A portfolio by</small>
         <strong>Mayukh Jain</strong>
-        <small>Built with</small>
-        <strong>React · Vite · GSAP</strong>
-        <p>Thank you for watching.</p>
+        <small>Engineering</small>
+        <strong>Mayukh</strong>
+        <small>Art direction</small>
+        <strong>Mayukh</strong>
+        <small>Special thanks</small>
+        <strong>
+          Friends &amp; Mentors
+          <br />
+          Open Source Communities
+        </strong>
+        <p>
+          One developer.
+          <br />
+          Multiple universes.
+        </p>
       </div>
-      <div className="fin">
-        <h2>The End</h2>
-        <button onClick={replay}>
-          <RotateCcw size={16} /> Replay
+      {rolling && (
+        <button
+          className="skipRoll"
+          onClick={() => {
+            finish(true);
+            requestAnimationFrame(() =>
+              end.current?.focus({ preventScroll: true }),
+            );
+          }}
+        >
+          Skip credits ↓
         </button>
+      )}
+      <div className="fin" ref={end} tabIndex={-1} inert={inkPhase === "fall"}>
+        <h2>
+          The End<span>?</span>
+        </h2>
+        <div className="endActions">
+          <button onClick={replay}>
+            <RotateCcw size={16} />
+            Replay the experience
+          </button>
+          <a href={classic.href} onClick={(e) => switchEdition(classic, e)}>
+            View Classic Edition
+          </a>
+          <ResumeLink />
+          <a href="#contact">Get in touch</a>
+        </div>
+        {motion && (
+          <button className="inkEnding" onClick={() => setInkPhase("fall")}>
+            <Droplet size={16} />
+            One last drop
+          </button>
+        )}
       </div>
+      {inkPhase && (
+        <div className={"lastDrop " + inkPhase} aria-hidden="true">
+          <i
+            onAnimationEnd={(event) => {
+              if (event.animationName === "inkMerge") {
+                setInkPhase(null);
+                return;
+              }
+              setInkPhase("merge");
+              returnHome();
+              requestAnimationFrame(() =>
+                document
+                  .querySelector("#home .inktools button")
+                  ?.focus({ preventScroll: true }),
+              );
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }

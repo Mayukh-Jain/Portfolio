@@ -126,6 +126,23 @@ section#about {
   filter: sepia(calc(0.25 + var(--pull, 0) * 0.75))
     brightness(calc(1 - var(--pull, 0) * 0.6));
 }
+@media (prefers-reduced-motion: no-preference) {
+  .pin0 img {
+    /* The same progress that pulls back the desk develops the print. */
+    --bath: calc(155% - 158% * var(--pull, 0));
+    mask-image:
+      radial-gradient(
+        ellipse at 48% 44%,
+        black var(--bath),
+        transparent calc(var(--bath) + 22%)
+      ),
+      radial-gradient(
+        ellipse at 68% 67%,
+        black calc(var(--bath) * 0.63),
+        transparent calc(var(--bath) * 0.63 + 14%)
+      );
+  }
+}
 .pin1 {
   left: 18%;
   top: 15%;
@@ -279,14 +296,26 @@ section#about {
   left: 0;
   right: 0;
   bottom: 2%;
-  font: 4vw Caveat;
+  font: clamp(18px, 3.5vw, 58px) Caveat;
   color: #dcf991;
   text-align: center;
   text-shadow: 0 2px 5px black;
-  transform: translateY(calc(var(--exit, 0) * -36vh));
-  opacity: var(--exit, 0);
+  display: grid;
+  transform: translateY(calc(var(--exit, 0) * 15svh)) rotate(-3deg);
+  opacity: clamp(0, var(--exit, 0) * 6, 1);
   pointer-events: none;
   z-index: 5;
+}
+.equations span {
+  grid-area: 1/1;
+}
+.equations span:first-child {
+  color: #ffeac0;
+  opacity: clamp(0, 2.4 - var(--exit, 0) * 8, 1);
+}
+.equations span:last-child {
+  clip-path: inset(0 clamp(0%, 160% - var(--exit, 0) * 310%, 100%) 0 0);
+  opacity: clamp(0, 4 - var(--exit, 0) * 5, 1);
 }
 .board dialog {
   background: #f6e4bd;

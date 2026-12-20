@@ -1,5 +1,6 @@
 import ResumeLink from "../../components/ResumeLink";
 import { useRef, useState, useEffect } from "react";
+import gsap from "gsap";
 import { X, MapPin, Search } from "lucide-react";
 import photo from "../../assets/artwork/mayukh.webp";
 import profile from "../../data/profile.json";
@@ -184,16 +185,23 @@ export default function Board({ motion }) {
   useEffect(() => {
     if (!motion) return;
     const el = desk.current.closest("section");
-    function update() {
-      const y = el.getBoundingClientRect().top;
-      el.style.setProperty(
-        "--exit",
-        Math.min(1, Math.max(0, -y / el.clientHeight) * 1.65),
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { "--exit": 0 },
+        {
+          "--exit": 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        },
       );
-    }
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
+    }, el);
+    return () => context.revert();
   }, [motion]);
   return (
     <div className="board" ref={desk}>
@@ -214,7 +222,8 @@ export default function Board({ motion }) {
         <Search size={14} /> Drag the lens · Open a clue
       </div>
       <div className="equations" aria-hidden="true">
-        ΔG = ΔH − TΔS　 ⟶　 2H₂ + O₂ → 2H₂O
+        <span>Every detail tells a story.</span>
+        <span>ΔG = ΔH − TΔS　·　2H₂ + O₂ → 2H₂O</span>
       </div>
       <dialog
         ref={dialog}

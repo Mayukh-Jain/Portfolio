@@ -22,12 +22,26 @@ section#experience {
   stroke-width: 2;
   z-index: 1;
 }
-.forest-seam path,
+.forest-seam .filament,
+.forest-seam .wire,
 .strand {
   stroke-dasharray: 1 1;
 }
-.forest-seam path {
-  filter: drop-shadow(0 0 4px currentColor);
+.forest-seam .filament,
+.forest-seam .wire {
+  filter: drop-shadow(0 0 4px #efbc6c);
+}
+@media (max-width: 760px), (max-height: 520px) {
+  .forest-seam .filmLeader use:not(:first-child) {
+    display: none;
+  }
+  .forest-seam use,
+  .forest-seam .wire {
+    filter: none;
+  }
+  .forest-seam {
+    stroke-width: 4;
+  }
 }
 .forest {
   position: absolute;
@@ -438,7 +452,9 @@ section#experience {
   right: 112%;
   top: 46%;
   transform: translateY(-50%) rotate(24deg) translateX(8px);
-  font: 600 clamp(17px, 1.8vw, 28px)/1 Caveat, cursive;
+  font:
+    600 clamp(17px, 1.8vw, 28px)/1 Caveat,
+    cursive;
   color: #f4dfae;
   white-space: nowrap;
   pointer-events: none;

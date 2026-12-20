@@ -117,7 +117,16 @@
       "role": "FOSSEE Summer Fellow",
       "date": "Apr – Jul 2026",
       "marker": "Jul 2026",
-      "text": "As a FOSSEE Summer Fellow, I separated Osdag’s steel design engine from its GUI and built headless 3D rendering for PDF reports."
+      "text": "I separated Osdag’s steel design engine from its desktop interface and built headless 3D rendering for PDF reports.",
+      "work": {
+        "example": "https://raw.githubusercontent.com/osdag-admin/Osdag/64aa27d602a1c03d53608859967b2bb300756ec4/ResourceFiles/design_example/_build/html/DesignReport_1.1.1.1.1.pdf",
+        "links": {
+          "Core separation · PR #2": "https://github.com/osdag-admin/osdag-core/pull/2",
+          "GUI imports · PR #485": "https://github.com/osdag-admin/Osdag/pull/485",
+          "CLI source": "https://github.com/osdag-admin/osdag-core/blob/91eaf5ca4304795ad7324baa89fed7621fac6370/src/osdag_core/cli.py",
+          "Offscreen renderer": "https://github.com/osdag-admin/osdag-core/blob/91eaf5ca4304795ad7324baa89fed7621fac6370/src/osdag_core/cad/offscreen_renderer.py"
+        }
+      }
     },
     "openSource": {
       "title": "Open source",

@@ -5,6 +5,7 @@ import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import Navigation from "./components/Navigation";
 import { useSceneNavigation } from "./hooks/useSceneNavigation";
 import Titles from "./components/Preloader/Titles";
+import IntroSound from "./components/Preloader/IntroSound";
 import Forest from "./sections/Experience/Forest";
 import {
   FilmBurn,
@@ -135,7 +136,7 @@ export default function App() {
       </>
     ),
     Skills: (
-      <Lab active={active === 2} motion={motion} onProject={openProject} />
+      <Lab motion={motion} onProject={openProject} />
     ),
     Projects: <Gallery request={project} active={!intro && active === 3} />,
     Experience: (
@@ -170,6 +171,7 @@ export default function App() {
       {intro && (
         <div className="intro">
           <Titles />
+          <IntroSound />
           <button onClick={() => show(false)}>Skip intro ↗</button>
         </div>
       )}
@@ -206,7 +208,13 @@ export default function App() {
             {scenes[name]}
           </section>
         ))}
-        <Credits replay={replayFilm} active={active === 6} />
+        <Credits
+          replay={replayFilm}
+          active={active === 6}
+          returnHome={returnHome}
+          switchEdition={switchEdition}
+          motion={motion}
+        />
         {active < names.length && (
           <footer>
             {String(active + 1).padStart(2, "0")}

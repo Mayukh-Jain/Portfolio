@@ -1,0 +1,137 @@
+.examineWork,
+.osdagExample,
+.osdagLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  color: #f4cc80;
+  font:
+    bold 14px Arial,
+    sans-serif;
+}
+.examineWork,
+.osdagLinks a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.examineWork:hover,
+.osdagWork a:hover {
+  color: white;
+}
+.osdagWork {
+  width: min(720px, 94vw);
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  background: #0c1514;
+  border: 1px solid #87704a;
+  padding: 0;
+  color: #fff2d4;
+  scrollbar-color: #978056 #101817;
+}
+.osdagWork::backdrop {
+  background: #030708dc;
+}
+.osdagBar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101918;
+  padding: 4px 12px 4px 6%;
+  border-bottom: 1px solid #786644;
+}
+.osdagBar,
+.osdagFlow figcaption {
+  font: 12px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #f4cc80;
+}
+.osdagBar button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.osdagBody {
+  padding: 5% 6% 7%;
+}
+.osdagBody h2 {
+  font: normal clamp(30px, 5vw, 46px)/1.1 Georgia;
+  margin: 0;
+}
+.osdagBody h3 {
+  font: italic 22px Georgia;
+  color: #f4cc80;
+  margin: 24px 0 8px;
+}
+.osdagBody p {
+  font: 16px/1.55 Arial;
+  color: #dbe2db;
+  margin: 8px 0 14px;
+}
+.osdagFlow {
+  margin: 22px 0;
+  padding: 16px 10px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  background-color: #121f1d;
+  background-image:
+    linear-gradient(#eed9a409 1px, transparent 1px),
+    linear-gradient(90deg, #eed9a409 1px, transparent 1px);
+  background-size: 18px 18px;
+  text-align: center;
+  font: 14px/1.45 monospace;
+}
+.osdagFlow figcaption {
+  margin-bottom: 12px;
+}
+.osdagFlow svg {
+  color: #f4cc80;
+  width: 18px;
+  height: 18px;
+}
+.osdagFlow div:not(.osdagBranches),
+.osdagBranches span {
+  border: 1px solid #94805a;
+  background: #0c1514;
+  padding: 8px;
+}
+.osdagBranches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.osdagBranches span {
+  display: grid;
+  align-content: center;
+}
+.osdagBody code {
+  display: block;
+  padding: 12px;
+  background: #060c0b;
+  font: 14px/1.6 monospace;
+  overflow-wrap: anywhere;
+}
+.osdagExample {
+  margin-top: 14px;
+}
+.osdagLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 22px;
+}
+@media (max-width: 480px) {
+  .osdagFlow {
+    font: 13px/1.45 Arial;
+  }
+  .osdagBody p {
+    font-size: 15px;
+  }
+  .osdagExample {
+    font-size: 13px;
+  }
+}

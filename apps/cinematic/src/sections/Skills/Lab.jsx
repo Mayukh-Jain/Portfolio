@@ -1,11 +1,62 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import profile from "../../data/profile.json";
 import "./lab.css";
 
 import { elements, types } from "../../data/elements";
 const { projects, skills } = profile;
-export default function Lab({ active, onProject, motion }) {
+export default function Lab({ onProject, motion }) {
+  const lab = useRef(null);
+  useLayoutEffect(() => {
+    if (!motion) return;
+    const media = gsap.matchMedia();
+    media.add(
+      {
+        compact: "(max-width: 760px), (max-height: 520px)",
+        animate: "(prefers-reduced-motion: no-preference)",
+      },
+      ({ conditions: { compact, animate } }) => {
+        if (!animate) return;
+        const arrival = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: lab.current.parentElement,
+            start: "top bottom",
+            end: "top top",
+            scrub: true,
+          },
+        });
+        arrival
+          .fromTo(
+            ".labMist",
+            { opacity: 0, yPercent: 15 },
+            { opacity: 0.75, yPercent: 0, duration: 0.35 },
+            0.18,
+          )
+          .to(".labMist", { opacity: 0, yPercent: -15, duration: 0.47 }, 0.53)
+          .fromTo(
+            ".formula",
+            { opacity: 0 },
+            { opacity: 0.8, duration: 0.16 },
+            0.48,
+          )
+          .to(".formula", { opacity: 0, yPercent: -60, duration: 0.28 }, 0.64)
+          .from(
+            compact ? ".elements" : ".elements button",
+            {
+              opacity: 0,
+              y: compact ? 0 : 16,
+              duration: 0.24,
+              stagger: compact ? 0 : { grid: [4, 6], amount: 0.19 },
+            },
+            0.45,
+          );
+      },
+      lab,
+    );
+    return () => media.revert();
+  }, [motion]);
   const [mix, setMix] = useState([]),
     [burst, react] = useState(false);
   const timer = useRef();
@@ -33,11 +84,8 @@ export default function Lab({ active, onProject, motion }) {
     );
   }
   return (
-    <div
-      className={
-        "lab " + (active ? "assemble " : "") + (burst ? "reacting" : "")
-      }
-    >
+    <div ref={lab} className={burst ? "lab reacting" : "lab"}>
+      <div className="labMist" aria-hidden="true" />
       <div className="formula" aria-hidden="true">
         2H₂ + O₂ → 2H₂O　　ΔG = ΔH − TΔS
       </div>
@@ -154,7 +202,6 @@ export default function Lab({ active, onProject, motion }) {
                 className={
                   "type" + Math.floor(i / 6) + (compatible ? "" : " muted")
                 }
-                style={{ "--order": (i % 6) + Math.floor(i / 6) }}
                 draggable
                 onDragStart={(e) => e.dataTransfer.setData("text/plain", id)}
                 aria-pressed={selected}

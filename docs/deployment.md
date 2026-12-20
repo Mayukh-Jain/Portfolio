@@ -27,13 +27,14 @@ If the previous Vercel project had `Root Directory` set to `my-portfolio`, updat
 - `vercel.json` intentionally avoids catch-all SPA rewrites (`"source": "/(.*)" -> "/index.html"`), so static files and `/classic/index.html` always take precedence.
 - A permanent redirect maps `/classic` → `/classic/`.
 - All internal edition navigation uses origin-relative paths (`/` and `/classic/`), so Vercel preview deployment URLs work identically to production.
-- `robots.txt` allows `/` and `/classic/`, disallows `/*?preview=1`, and points to `sitemap.xml` listing both editions.
+- `npm run build` generates `dist/robots.txt` and `dist/sitemap.xml` from the public edition routes. Preview URLs, section fragments and dialogs are excluded.
+- Each edition uses its last relevant Git commit date, including shared sources. Local edits use their modification times. Missing history, shallow boundaries and uncommitted deletions can leave the date unknown, in which case the build omits `lastmod`.
 
 ## Environment Variables
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `VITE_SITE_URL` | `https://mayukhjain.vercel.app` | Canonical origin for Cinematic Open Graph tags |
+| `VITE_SITE_URL` | `https://mayukhjain.vercel.app` | Production origin for both editions, social tags, sitemap and robots.txt. Set in the environment or root .env file. |
 
 ## Regenerating Previews
 

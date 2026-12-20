@@ -131,7 +131,7 @@ section#skills {
   gap: 4px;
   transition:
     background 0.25s,
-    transform 0.25s;
+    translate 0.25s;
 }
 .elements b {
   font: normal min(3.25vw, 5vh) Georgia;
@@ -154,7 +154,7 @@ section#skills {
 .elements button:is([aria-pressed="true"], :hover, :focus-visible) {
   background: var(--c);
   color: #0a1a11;
-  transform: translateY(-3px);
+  translate: 0 -3px;
 }
 .lab details {
   position: relative;
@@ -192,7 +192,7 @@ section#skills {
   font: italic 2vw Georgia;
   opacity: 0;
 }
-.lab:before,
+.labMist,
 .lab:after {
   content: "";
   position: absolute;
@@ -200,20 +200,11 @@ section#skills {
   pointer-events: none;
   opacity: 0;
 }
-.lab:before {
+.labMist {
   background:
     radial-gradient(ellipse at 35% 48%, #6aaf3999, transparent 48%),
     radial-gradient(ellipse at 70% 36%, #bfd84a66, transparent 43%),
     radial-gradient(ellipse at 62% 77%, #38a86988, transparent 45%);
-}
-.assemble:before {
-  animation: vapor 1.55s both;
-}
-.assemble .formula {
-  animation: equation 1.4s both;
-}
-.assemble .elements button {
-  animation: bond 0.46s calc(0.04s * var(--order)) backwards;
 }
 .reacting:after {
   background: radial-gradient(
@@ -225,34 +216,6 @@ section#skills {
   );
   animation: reaction 0.55s both;
   z-index: 3;
-}
-@keyframes vapor {
-  0% {
-    opacity: 0;
-    transform: translateY(30%);
-  }
-  30% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-24%) scale(1.25);
-  }
-}
-@keyframes equation {
-  20% {
-    opacity: 0.67;
-  }
-  100% {
-    transform: translateY(-60%);
-    opacity: 0;
-  }
-}
-@keyframes bond {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.9);
-  }
 }
 @keyframes reaction {
   0% {

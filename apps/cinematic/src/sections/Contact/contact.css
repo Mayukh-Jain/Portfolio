@@ -136,8 +136,7 @@ section#contact {
   }
 }
 .switch,
-.transmit,
-.fin button {
+.transmit {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -238,16 +237,19 @@ section#contact {
 .signalForm [role="status"] a {
   text-decoration: underline;
 }
+
 #credits {
+  position: relative;
   background: #030303;
+  color: #fff1d4;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  justify-items: center;
+  align-content: center;
   text-align: center;
   overflow: hidden;
   scroll-snap-align: start;
+  padding: 20px 12px;
 }
 .current6 header,
 .current6 footer {
@@ -255,44 +257,181 @@ section#contact {
 }
 .roll strong {
   display: block;
-  font: clamp(24px, 3vw, 50px) Georgia;
-  margin: 12px 0 5vh;
+  margin: 0.4em 0 1.6em;
+  font: normal clamp(20px, 3vw, 44px)/1.3 Georgia;
 }
-.roll small {
-  color: #bdab8c;
+.roll small,
+.fin h2 span {
+  color: #dcc093;
 }
 .roll p {
-  font: italic 18px Georgia;
-  max-width: none;
+  font: italic clamp(24px, 4vw, 55px)/1.25 Georgia;
+  margin: 1em 0;
 }
 .fin h2 {
-  font: normal clamp(48px, 8vw, 120px) Georgia;
-  letter-spacing: 0.1em;
+  font: normal clamp(48px, min(12vw, 17vh), 130px)/1 Georgia;
+  letter-spacing: 0.035em;
+  margin: 0 0 0.5em;
 }
-.fin button {
-  margin: auto;
-  border: 1px solid #fff6;
-  border-radius: 50px;
+.fin {
+  outline: none;
+  max-width: 100%;
 }
-.rolling .roll {
-  animation: rollCredits 3.6s ease-out both;
+.endActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
-.rolling .fin {
-  animation: finalCard 1.2s 2.5s backwards;
+.endActions > *,
+.inkEnding,
+.skipRoll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  min-height: 46px;
+  font:
+    14px Arial,
+    sans-serif;
+  text-decoration: none;
 }
-@keyframes rollCredits {
+.endActions > * {
+  border: 1px solid #fff1d45c;
+  border-radius: 30px;
+}
+.endActions button,
+.endActions a:hover {
+  color: #17130e;
+  background: #fff1d4;
+}
+.endActions button:hover {
+  background: #dcc093;
+}
+.inkEnding,
+.skipRoll {
+  margin: 3vh auto 0;
+  color: #dcc093;
+  font: 13px monospace;
+}
+.inkEnding:hover,
+.skipRoll:hover {
+  color: white;
+}
+.skipRoll {
+  position: absolute;
+  bottom: 3vh;
+  right: 4vw;
+}
+.lastDrop {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  background: radial-gradient(ellipse, #faf6ec, #e6dfcd);
+  animation: paperIn 0.55s both;
+}
+.lastDrop i {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 18px;
+  height: 18px;
+  background: #090909;
+  border-radius: 0 55% 55% 55%;
+  animation: inkFall 1.45s both;
+}
+.lastDrop.merge {
+  background: none;
+  pointer-events: none;
+  animation: none;
+}
+.lastDrop.merge i {
+  animation: inkMerge 0.9s ease-out both;
+}
+@keyframes inkMerge {
+  from {
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(2.5);
+  }
+  to {
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(6);
+    opacity: 0;
+  }
+}
+@keyframes paperIn {
   from {
     opacity: 0;
-    transform: translateY(60vh);
-  }
-  25% {
-    opacity: 1;
   }
 }
-@keyframes finalCard {
-  from {
+@keyframes inkFall {
+  0%,
+  32% {
+    transform: translate(-50%, -51vh) scaleY(1.6) rotate(45deg);
+    animation-timing-function: ease-in;
+  }
+  82% {
+    transform: translate(-50%, -50%) rotate(45deg);
+    border-radius: 50%;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    border-radius: 50%;
+  }
+}
+@media (max-width: 500px) {
+  .endActions {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #credits .roll {
+    position: absolute;
+    top: 0;
+    width: 100%;
     opacity: 0;
-    transform: translateY(15px);
+    pointer-events: none;
+  }
+  #credits.rolling .roll {
+    animation: rollCredits 11s linear both;
+  }
+  .app:not(.current6) .fin,
+  .rolling .fin {
+    visibility: hidden;
+  }
+  .current6 #credits:not(.rolling) .fin {
+    animation: paperIn 0.6s both;
+  }
+  @keyframes rollCredits {
+    from {
+      transform: translateY(85svh);
+      opacity: 0;
+    }
+    9%,
+    86% {
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skipRoll,
+  .inkEnding,
+  .lastDrop {
+    display: none;
+  }
+  .roll strong {
+    margin: 0.25em 0 0.6em;
+    font-size: 20px;
+  }
+  .roll p {
+    font-size: 20px;
+  }
+  .fin h2 {
+    font-size: 46px;
   }
 }
 @media (max-width: 760px) and (orientation: portrait) {

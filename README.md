@@ -46,7 +46,7 @@ Portfolio/
 │   └── leetcode.js              # Vercel serverless proxy for Classic LeetCode stats
 ├── apps/
 │   ├── cinematic/               # Default edition served at /
-│   │   ├── public/              # Résumé PDF, OG image, favicons, robots.txt, sitemap.xml, shots/
+│   │   ├── public/              # Résumé PDF, OG image, favicons, shots/
 │   │   ├── src/                 # Scenes, components, hooks, data, fonts, styles
 │   │   ├── tests/               # Content consistency tests
 │   │   └── vite.config.js

@@ -3,6 +3,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+import { siteMetadata } from "../../scripts/site.mjs";
 
 const previewsDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -42,7 +43,7 @@ function serveSharedPreviews() {
 
 export default defineConfig({
   base: "/classic/",
-  plugins: [react(), serveSharedPreviews()],
+  plugins: [react(), serveSharedPreviews(), siteMetadata()],
   server: {
     proxy: {
       "/leetcode-api": {

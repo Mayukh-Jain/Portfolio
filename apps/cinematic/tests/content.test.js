@@ -2,10 +2,20 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { elements, types } from "../src/data/elements.js";
+import { caseStudies } from "../src/data/caseStudies.js";
 
 const { projects, experience } = JSON.parse(
   readFileSync(new URL("../src/data/profile.json", import.meta.url)),
 );
+test("every project has a sourced four-act case study and complete diagram", () => {
+  for (const { image } of projects) {
+    const study = caseStudies[image];
+    assert.ok(study?.problem && study.challenge && study.result, image);
+    assert.match(study.revision, /^[a-f0-9]{40}$/);
+    assert.ok(study.sources.length && study.flows.length);
+    for (const flow of study.flows) assert.equal(flow.length, 4);
+  }
+});
 test("every project has all three screenshot sizes, with exact filename casing", () => {
   const files = new Set(
     readdirSync(new URL("../public/shots/", import.meta.url)),
