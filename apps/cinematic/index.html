@@ -85,9 +85,16 @@
         }
       }
     </script>
+    <style>
+      body:has(#root:empty):not(:has(noscript main)) {
+        background: #030303;
+        margin: 0;
+      }
+    </style>
   </head>
   <body>
-    <div id="root">
+    <div id="root"></div>
+    <noscript>
       <main>
         <h1>Mayukh Jain — AI/ML Engineer &amp; Cloud Architect</h1>
         <p>One developer. Multiple universes.</p>
@@ -105,7 +112,7 @@
         <a href="https://github.com/Mayukh-Jain">GitHub</a>
         <a href="mailto:jainmayukh@gmail.com">Email</a>
       </main>
-    </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
