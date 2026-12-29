@@ -54,11 +54,21 @@ function makeWash() {
     );
     values[i] = clamp(0.75 - distance * 0.46 + values[i]) * 0.72 + 0.12;
   }
+  // Quantize the noise once. Each frame only looks up the mask alpha.
+  const field = Uint16Array.from(values, (value) => Math.round(value * 1024));
+  const ramp = Uint8ClampedArray.from(
+    { length: 2049 },
+    (_, i) => 255 * smooth(((i - 1024) / 1024 + 0.12) / 0.24),
+  );
+  let previous = -1;
   return (c, progress) => {
-    for (let i = 0; i < values.length; i++)
-      pixels.data[i * 4 + 3] =
-        255 * smooth((progress - values[i] + 0.12) / 0.24);
-    ctx.putImageData(pixels, 0, 0);
+    const level = Math.round(progress * 1024);
+    if (previous !== level) {
+      previous = level;
+      for (let i = 0; i < field.length; i++)
+        pixels.data[i * 4 + 3] = ramp[1024 + level - field[i]];
+      ctx.putImageData(pixels, 0, 0);
+    }
     c.globalCompositeOperation = "destination-out";
     c.drawImage(mask, -600, -400, 1200, 800);
   };
@@ -115,9 +125,15 @@ export default function Ink({ intro, replay, motion, active, loop }) {
     }
     function resize() {
       wake();
-      const ratio = Math.min(devicePixelRatio, 2);
+
       width = canvas.clientWidth;
       height = canvas.clientHeight;
+      // Bound the backing store on high-DPI displays, keeping full detail on phones.
+      const ratio = Math.min(
+        devicePixelRatio,
+        2,
+        Math.sqrt(2100000 / (width * height)),
+      );
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       c.setTransform(
@@ -161,12 +177,8 @@ export default function Ink({ intro, replay, motion, active, loop }) {
       const target = motion ? clamp(window.scrollY / height) : 0;
       const dt = Math.min(40, now - last);
       if (target === scroll && target === 1) return;
-      if (target === scroll && now - start > 3200 && dt < 15) {
-        wake();
-        return;
-      }
       const previous = scroll;
-      scroll += (target - scroll) * (1 - Math.exp(-dt / 125));
+      scroll += (target - scroll) * (1 - Math.exp(-dt / 68));
       if (Math.abs(target - scroll) < 0.0005) scroll = target;
       if (motion && (scroll !== previous || !last)) {
         board.style.setProperty("--case", smooth((scroll - 0.32) / 0.36));
@@ -187,7 +199,11 @@ export default function Ink({ intro, replay, motion, active, loop }) {
         reveal = smooth((t - 0.22) / 1.6);
 
       force *= Math.exp(-dt / 220);
-      c.clearRect(-width, -height, width * 2, height * 2);
+      c.clearRect(-width / 2, -height * 0.46, width, height);
+      if (scroll >= 0.96) {
+        if (scroll !== target) wake();
+        return;
+      }
       c.save();
       c.scale(size / 1200, size / 1200);
       const zoom = 1 + scroll * 0.14 - 0.045 * (1 - bloom);

@@ -9,49 +9,12 @@ section#projects {
   background: #ede8dc;
 }
 #projects:after {
-  opacity: 0.32;
-  mix-blend-mode: multiply;
+  opacity: 0.16;
 }
 .gallery {
   width: 100%;
   max-width: 1600px;
   margin: auto;
-}
-.vapourSpiral {
-  position: fixed;
-  inset: 0;
-  visibility: hidden;
-  pointer-events: none;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(
-    transparent 29%,
-    #132619bb 45%,
-    #23301b 50%,
-    #bf4122bb 57%,
-    transparent 73%
-  );
-}
-.vapourSpiral svg {
-  width: min(74vw, 82svh);
-  mask-image: linear-gradient(90deg, transparent, black 40%);
-}
-.vapourSpiral:before {
-  content: "";
-  position: absolute;
-  inset: 24% 0;
-  background: url(../../assets/artwork/mist.svg) center/100% 100% no-repeat;
-  mask-image: linear-gradient(transparent, black, transparent);
-  opacity: 0.68;
-}
-@media (max-width: 760px), (max-height: 520px) {
-  .vapourSpiral:before {
-    display: none;
-  }
-  .vapourSpiral svg {
-    width: min(84vw, 54svh);
-  }
 }
 .spread {
   display: grid;
@@ -476,31 +439,9 @@ section#projects {
   cursor: grabbing;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #projects {
-    --arrival: 0;
-    --departure: 0;
-    --travel: calc(var(--arrival) + var(--departure));
-  }
-  #projects:before {
-    transform: scale(calc(1 + var(--arrival) * 0.34 + var(--departure) * 0.55))
-      rotate(calc(var(--arrival) * -7deg + var(--departure) * 12deg));
-    opacity: calc(1 - var(--travel) * 0.9);
-  }
-  .gallery article {
-    translate: calc(-38vw * var(--arrival) - 24vw * var(--departure))
-      calc(-12vh * var(--departure));
-    rotate: calc(-8deg * var(--arrival) - 12deg * var(--departure));
-  }
-  .spread,
-  .negatives {
-    opacity: calc(1 - var(--travel) * 1.4);
-  }
   .gallery figure {
-    translate: calc(38vw * var(--arrival) + 34vw * var(--departure))
-      calc(-24vh * var(--arrival) + 10vh * var(--departure));
     transform: perspective(900px) rotateX(var(--pitch, 0deg))
-      rotateY(var(--yaw, 0deg))
-      rotate(calc(var(--arrival) * 18deg + var(--departure) * 22deg));
+      rotateY(var(--yaw, 0deg));
     transition:
       transform 0.16s ease-out,
       rotate 0.35s;
@@ -525,10 +466,6 @@ section#projects {
   .print:hover:after {
     opacity: 1;
   }
-  .negatives {
-    translate: calc(62vw * var(--arrival) - 68vw * var(--departure))
-      calc(8vh * var(--travel));
-  }
   .negatives button {
     transition: scale 0.2s;
   }
@@ -551,5 +488,81 @@ section#projects {
       transform: translateY(0);
       opacity: 1;
     }
+  }
+}
+
+/* Lift a second print over the join. At rest it aligns with the poster below. */
+@media (prefers-reduced-motion: no-preference) {
+  #projects.printing {
+    overflow: visible;
+    clip-path: inset(-42svh 0 0);
+  }
+  .posterSheet {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 81%;
+    z-index: -1;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .printing .posterSheet {
+    visibility: visible;
+  }
+  .posterSheet:before,
+  .posterSheet:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #efdcba;
+    clip-path: polygon(
+      0 5%,
+      6% 4.6%,
+      9% 4.9%,
+      13% 4.1%,
+      14% 4.3%,
+      18% 3%,
+      22% 3.2%,
+      23% 2.8%,
+      28% 3.3%,
+      31% 3.1%,
+      36% 4.1%,
+      39% 3.5%,
+      42% 3.6%,
+      45% 3%,
+      46% 3.25%,
+      51% 2%,
+      55% 2.2%,
+      57% 1.7%,
+      59% 1.95%,
+      65% 1%,
+      69% 1.55%,
+      72% 1.4%,
+      73% 1.7%,
+      77% 1.3%,
+      79% 1.6%,
+      85% 0.9%,
+      90% 1.4%,
+      94% 1.2%,
+      100% 0.5%,
+      100% 100%,
+      0 100%
+    );
+  }
+  .posterSheet:before {
+    translate: 0 -3px;
+  }
+  .posterSheet:after {
+    background: #ec4926 var(--art, none) center/cover;
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .posterSheet:after {
+      background-position: 83% center;
+    }
+  }
+  .app:has(#projects.printing) :is(header, footer) {
+    color: #fff1cf;
+    text-shadow:
+      0 1px 3px #100c06,
+      0 0 9px #100c06;
   }
 }

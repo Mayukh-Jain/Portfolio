@@ -214,7 +214,6 @@ section#about {
   fill: none;
   stroke: #b61513;
   stroke-width: 2.5;
-  filter: drop-shadow(1px 2px 1px #290400);
   z-index: -1;
 }
 .thread path {
@@ -226,7 +225,6 @@ section#about {
   clip-path: circle(var(--radius) at var(--lx) var(--ly));
   pointer-events: none;
   z-index: 3;
-  backdrop-filter: brightness(1.2);
   opacity: var(--notes, 1);
 }
 .glassView .evidence {
@@ -526,7 +524,7 @@ section#about {
   content: "";
   position: absolute;
   inset: 0 -9%;
-  background: url(../../assets/artwork/mist.svg) center/100% 100% no-repeat;
+  background: url(../../assets/artwork/mist.webp) center/100% 100% no-repeat;
   mask-image: linear-gradient(transparent 2%, black 48%, transparent 99%);
   opacity: 0.42;
   transform: translateX(calc((var(--exit, 0) - 0.5) * 12%));

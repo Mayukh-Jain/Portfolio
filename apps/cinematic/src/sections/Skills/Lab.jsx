@@ -24,7 +24,7 @@ export default function Lab({ onProject, motion }) {
             trigger: lab.current.parentElement,
             start: "top bottom",
             end: "top top",
-            scrub: true,
+            scrub: 0.12,
           },
         });
         arrival

@@ -81,8 +81,10 @@ export const Construction = memo(function Construction({ pulse }) {
         opacity=".25"
       />
       <circle cx="250" cy="263" r="211" opacity=".17" />
-      <path d={dust} strokeLinecap="round" strokeWidth="1.4" opacity=".42" />
-      <path d="M99 451Q253 440 405 449M131 453L355 447" opacity=".19" />
+      <g className="chalkResidue">
+        <path d={dust} strokeLinecap="round" strokeWidth="1.4" opacity=".42" />
+        <path d="M99 451Q253 440 405 449M131 453L355 447" opacity=".19" />
+      </g>
       {[0, 120, 240].map((angle, i) => (
         <g key={angle} transform={"rotate(" + angle + " 250 263.33)"}>
           <g opacity=".25">

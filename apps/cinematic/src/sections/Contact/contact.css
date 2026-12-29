@@ -10,8 +10,7 @@ section#contact {
 .signal,
 .roomSet,
 .roomArt,
-.roots,
-.interference {
+.roots {
   position: absolute;
   inset: 0;
 }
@@ -58,12 +57,6 @@ section#contact {
       0 -93px;
   }
 }
-.interference {
-  opacity: 0;
-  background:
-    repeating-linear-gradient(0deg, #dbe9ef40 0 1px, #000 2px 4px),
-    linear-gradient(100deg, #300102, #877b70, #200001);
-}
 .alphabet {
   width: 53%;
   position: relative;
@@ -80,7 +73,6 @@ section#contact {
   inset: 0;
   width: 100%;
   height: 60%;
-  filter: drop-shadow(1px 3px 2px #23120899);
 }
 .wireRow button {
   position: relative;

@@ -44,41 +44,6 @@ export default function Contact({ active, motion }) {
     if (!motion) return;
     const node = room.current;
     const context = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: node.parentElement,
-          start: "top bottom",
-          end: "top top",
-          scrub: 0.2,
-        },
-      });
-      tl.fromTo(
-        ".interference",
-        { opacity: 0 },
-        { opacity: 0.48, duration: 0.16 },
-        0,
-      )
-        .to(".interference", { opacity: 0, duration: 0.18 }, 0.16)
-        .fromTo(
-          ".roomSet",
-          { opacity: 0 },
-          { opacity: 1, duration: 0.42 },
-          0.34,
-        )
-        .fromTo(
-          ".wireRow",
-          { opacity: 0.16 },
-          { opacity: 1, duration: 0.09, stagger: 0.04 },
-          0.52,
-        )
-        .to(".wireRow", { opacity: 0.42, duration: 0.07 }, 0.7)
-        .to(".wireRow", { opacity: 1, duration: 0.18 }, 0.77)
-        .fromTo(
-          ".signalForm",
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.35 },
-          0.65,
-        );
       // Start only once the bottom of the form is visible on short screens.
       const blackout = gsap.timeline({
         defaults: { ease: "none" },
@@ -86,7 +51,7 @@ export default function Contact({ active, motion }) {
           trigger: node.parentElement,
           start: "bottom bottom",
           end: "bottom 52%",
-          scrub: true,
+          scrub: 0.12,
         },
       });
       const compact = matchMedia(
@@ -148,7 +113,6 @@ export default function Contact({ active, motion }) {
       }
       ref={room}
     >
-      <div className="interference" />
       <div className="roomSet">
         <div className="roomArt" />
         {dark && <div className="otherRoom" />}

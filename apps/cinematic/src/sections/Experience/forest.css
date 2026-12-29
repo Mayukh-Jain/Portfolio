@@ -4,44 +4,10 @@
 section#experience {
   padding: 0;
   background: #030706;
-  overflow: visible;
-  z-index: 1;
   color: #fff5d9;
 }
 #experience:after {
   opacity: 0.09;
-}
-.forest-seam {
-  position: absolute;
-  left: 0;
-  top: -100%;
-  width: 100%;
-  height: 300%;
-  pointer-events: none;
-  fill: none;
-  stroke-width: 2;
-  z-index: 1;
-}
-.forest-seam .filament,
-.forest-seam .wire,
-.strand {
-  stroke-dasharray: 1 1;
-}
-.forest-seam .filament,
-.forest-seam .wire {
-  filter: drop-shadow(0 0 4px #efbc6c);
-}
-@media (max-width: 760px), (max-height: 520px) {
-  .forest-seam .filmLeader use:not(:first-child) {
-    display: none;
-  }
-  .forest-seam use,
-  .forest-seam .wire {
-    filter: none;
-  }
-  .forest-seam {
-    stroke-width: 4;
-  }
 }
 .forest {
   position: absolute;
@@ -131,7 +97,6 @@ section#experience {
 }
 .knot svg {
   width: 100%;
-  filter: drop-shadow(0 1px 2px #17110b);
 }
 .timepoint {
   position: absolute;
@@ -184,9 +149,34 @@ section#experience {
   background: #141310ba;
   color: #fff5db;
 }
-.timepoint:first-of-type span {
-  top: auto;
-  bottom: 100%;
+.timelineRotor {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 52.666%;
+  rotate: var(--turn);
+}
+.chalkResidue {
+  transform-origin: 250px 263.33px;
+}
+.timelineRotor .timepoint,
+.chalkResidue {
+  rotate: calc(-1 * var(--turn));
+}
+.timepoint[data-top="true"] span {
+  top: 0;
+  translate: -50% -100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timelineRotor,
+  .timelineRotor .timepoint,
+  .chalkResidue {
+    transition: rotate 0.82s cubic-bezier(0.42, 0, 0.18, 1);
+  }
+  .timepoint span {
+    transition:
+      top 0.58s ease,
+      translate 0.58s ease;
+  }
 }
 .timepoint[aria-pressed="true"] span {
   color: currentColor;
@@ -264,12 +254,6 @@ section#experience {
     font-size: 9px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .forest-seam {
-    display: none;
-  }
-}
-
 .labNotes {
   pointer-events: none;
   position: absolute;
@@ -492,7 +476,15 @@ section#experience {
     transform: scale(2.6);
   }
 }
-.knot > svg {
+.guideLayer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 52.6%;
+  pointer-events: none;
+  color: #efe2bc;
+}
+.guideLayer svg,
+.timelineRotor > svg {
   overflow: visible;
 }
 .construction {

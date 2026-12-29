@@ -1,7 +1,8 @@
+import SceneBridge from "./components/SceneBridge";
 import Board from "./sections/About/Board";
 import Gallery from "./sections/Projects/Gallery";
 import Lab from "./sections/Skills/Lab";
-import { Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { Fragment, Suspense, lazy, useCallback, useEffect, useState } from "react";
 import Navigation from "./components/Navigation";
 import { useSceneNavigation } from "./hooks/useSceneNavigation";
 import Titles from "./components/Preloader/Titles";
@@ -188,8 +189,9 @@ export default function App() {
           hideEditions={previewMode}
         />
         {names.map((name) => (
+          <Fragment key={name}>
+          <SceneBridge name={name}/>
           <section
-            key={name}
             id={name.toLowerCase()}
             aria-label={name}
             onPointerMove={(e) => {
@@ -206,7 +208,7 @@ export default function App() {
             }}
           >
             {scenes[name]}
-          </section>
+          </section></Fragment>
         ))}
         <Credits
           replay={replayFilm}

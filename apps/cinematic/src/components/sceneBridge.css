@@ -1,0 +1,62 @@
+﻿.sceneBridge {
+  position: relative;
+  height: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.passage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 66svh;
+  transform: translateY(-50%);
+  overflow: hidden;
+  opacity: 0;
+  display: grid;
+  place-items: center;
+}
+.intoExperience {
+  background: linear-gradient(
+    transparent,
+    #311a12dd 30%,
+    #13100e 50%,
+    #151412dd 70%,
+    transparent
+  );
+}
+.archiveTrail {
+  position: absolute;
+  width: max(130%, 760px);
+  max-width: none;
+  rotate: -3deg;
+}
+@media (max-width: 760px) {
+  .archiveTrail {
+    width: max(146%, 520px);
+  }
+}
+.intoContact {
+  background: linear-gradient(
+    transparent,
+    #100f0ee6 32%,
+    #090504 50%,
+    #230905ed 66%,
+    transparent
+  );
+}
+.liveThread {
+  position: absolute;
+  width: max(102%, 650px);
+  color: #f23b26;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sceneBridge {
+    display: none;
+  }
+}
+.app:has(.sceneBridge.crossing) :is(header, footer) {
+  color: #fff1cf;
+  text-shadow:
+    0 1px 3px #100c06,
+    0 0 9px #100c06;
+}

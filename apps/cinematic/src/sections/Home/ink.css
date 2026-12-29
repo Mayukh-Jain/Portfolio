@@ -172,7 +172,7 @@ section#home {
   }
 }
 .app:not(.current0):not(.current1) .test {
-  display: none;
+  visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
   .test:after {
@@ -180,8 +180,7 @@ section#home {
     position: absolute;
     inset: 0;
     opacity: 0.32;
-    mix-blend-mode: multiply;
-    background: url("data:image/svg+xml,%3Csvg width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.83' numOctaves='3'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' d='M0 0H160V160H0z'/%3E%3C/svg%3E");
+    background: url(../../assets/artwork/paper-grain.webp);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

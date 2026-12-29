@@ -1,5 +1,4 @@
-import gsap from "gsap";
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand, X } from "lucide-react";
 import profile from "../../data/profile.json";
 import DirectorsCut from "./DirectorsCut";
@@ -27,66 +26,6 @@ export default function Gallery({ active, request }) {
     );
     observer.observe(panel.current.parentElement);
     return () => observer.disconnect();
-  }, []);
-  useLayoutEffect(() => {
-    const section = panel.current.parentElement;
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const timeline = gsap.timeline({
-        defaults: { ease: "power2.out" },
-        scrollTrigger: {
-          trigger: section,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 0.28,
-        },
-      });
-      // The first half of this timeline spans the Skills / Projects boundary.
-      const swirl = panel.current.querySelector(".vapourSpiral");
-      timeline
-        .fromTo(
-          swirl,
-          { yPercent: 50 },
-          { yPercent: -50, duration: 1, ease: "none" },
-          0,
-        )
-        .fromTo(swirl, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.32 }, 0.04)
-        .to(swirl, { autoAlpha: 0, duration: 0.35 }, 0.6)
-        .fromTo(
-          swirl.querySelector("path"),
-          {
-            attr: { "stroke-dashoffset": 1, "stroke-width": 2 },
-            stroke: "#b6d775",
-          },
-          {
-            attr: { "stroke-dashoffset": 0, "stroke-width": 7 },
-            stroke: "#241912",
-            duration: 0.47,
-            ease: "power1.out",
-          },
-          0.08,
-        );
-      timeline
-        .fromTo(
-          section,
-          { "--arrival": 1 },
-          { "--arrival": 0, duration: 0.94 },
-          0,
-        )
-        .fromTo(
-          section,
-          { "--departure": 0 },
-          { "--departure": 1, duration: 0.94, ease: "power2.in" },
-          1.06,
-        );
-      // Feed the frames into the strip one after the other.
-      timeline.from(
-        panel.current.querySelectorAll(".negatives button"),
-        { opacity: 0, y: 18, stagger: 0.035, duration: 0.31 },
-        0.36,
-      );
-    });
-    return () => media.revert();
   }, []);
   function tilt(e) {
     if (e.pointerType !== "mouse") return;
@@ -146,6 +85,8 @@ export default function Gallery({ active, request }) {
     touch.current = null;
   }
   return (
+    <>
+    <div className="posterSheet" aria-hidden="true" />
     <div
       className="gallery"
       ref={panel}
@@ -154,16 +95,6 @@ export default function Gallery({ active, request }) {
       }
       onTouchEnd={end}
     >
-      <div className="vapourSpiral" aria-hidden="true">
-        <svg viewBox="0 0 400 300" fill="none">
-          <path
-            pathLength="1"
-            strokeDasharray="1"
-            strokeWidth="9"
-            d="M0 55C110 15 155 124 225 73C306 13 395 110 336 204C285 286 135 271 119 172C105 79 256 69 280 145C300 212 191 231 179 172C169 125 240 124 236 160C234 179 209 182 206 163"
-          />
-        </svg>
-      </div>
       <div className="spread">
         <article aria-live="polite" key={name}>
           <div className="folio">
@@ -274,5 +205,6 @@ export default function Gallery({ active, request }) {
         {preview && <img src={image(index)} alt={name} />}
       </dialog>
     </div>
+    </>
   );
 }
