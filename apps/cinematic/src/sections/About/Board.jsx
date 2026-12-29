@@ -186,20 +186,29 @@ export default function Board({ motion }) {
     if (!motion) return;
     const el = desk.current.closest("section");
     const context = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { "--exit": 0 },
-        {
-          "--exit": 1,
-          ease: "none",
+      // Limit inherited progress to the small subtrees that consume it.
+      gsap
+        .timeline({
+          defaults: { duration: 1, ease: "none" },
           scrollTrigger: {
             trigger: el,
             start: "top top",
             end: "bottom top",
-            scrub: 0.12,
+            scrub: true,
           },
-        },
-      );
+        })
+        .fromTo(
+          el.querySelectorAll(".equations, .directions, .deskMist"),
+          { "--exit": 0 },
+          { "--exit": 1 },
+          0,
+        )
+        .fromTo(
+          el.querySelectorAll(".evidence"),
+          { opacity: 1 },
+          { opacity: 0.3 },
+          0,
+        );
     }, el);
     return () => context.revert();
   }, [motion]);

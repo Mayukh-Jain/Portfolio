@@ -51,7 +51,7 @@ export default function Contact({ active, motion }) {
           trigger: node.parentElement,
           start: "bottom bottom",
           end: "bottom 52%",
-          scrub: 0.12,
+          scrub: true,
         },
       });
       const compact = matchMedia(

@@ -54,7 +54,7 @@ section#about {
   inset: 0;
 }
 .evidence {
-  transform: scale(calc(1 + var(--pull, 0) * 1.55));
+  transform: scale(1);
   transform-origin: 50% 44%;
 }
 .paper {
@@ -492,9 +492,6 @@ section#about {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .board .evidence {
-    opacity: calc(1 - var(--exit, 0) * 0.7);
-  }
   .board .directions {
     opacity: calc(var(--notes, 1) - var(--exit, 0));
   }
@@ -534,13 +531,6 @@ section#about {
   transform: rotate(180deg) translateX(calc((var(--exit, 0) - 0.5) * 14%));
   background-size: 112% 100%;
   background-repeat: no-repeat;
-}
-
-.current2 .caseScene {
-  --pull: 0 !important;
-  --notes: 1 !important;
-  --case: 1 !important;
-  --string: 1 !important;
 }
 
 .dossier {

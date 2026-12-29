@@ -11,7 +11,7 @@ export function animateKnot(section, portrait) {
       trigger: section,
       start: "top bottom",
       end: "bottom top",
-      scrub: 0.12,
+      scrub: true,
     },
   });
   tl.to({}, { duration: 2 }, 0);

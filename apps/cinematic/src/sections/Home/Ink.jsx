@@ -117,9 +117,13 @@ export default function Ink({ intro, replay, motion, active, loop }) {
     const drops = [];
     let wash;
 
-    let scroll = 0;
+    let scroll = -1;
     const home = stage.parentElement;
     const board = home.nextElementSibling.querySelector(".caseScene");
+    const evidence = board.querySelector(".board > .evidence");
+    const photo = evidence.querySelector(".pin0");
+    const print = photo.querySelector("img");
+    const threads = evidence.querySelector(".thread");
     function wake() {
       if (!done && frame === null) frame = requestAnimationFrame(draw);
     }
@@ -174,24 +178,25 @@ export default function Ink({ intro, replay, motion, active, loop }) {
     function draw(now) {
       if (done) return;
       frame = null;
-      const target = motion ? clamp(window.scrollY / height) : 0;
+      // Use the same scroll position as the native sticky board. A second
+      // easing loop lets the dissolve drift past a stop or reversal.
+      const progress = motion ? clamp(window.scrollY / height) : 0;
       const dt = Math.min(40, now - last);
-      if (target === scroll && target === 1) return;
-      const previous = scroll;
-      scroll += (target - scroll) * (1 - Math.exp(-dt / 68));
-      if (Math.abs(target - scroll) < 0.0005) scroll = target;
-      if (motion && (scroll !== previous || !last)) {
-        board.style.setProperty("--case", smooth((scroll - 0.32) / 0.36));
-        board.style.setProperty("--pull", 1 - smooth((scroll - 0.44) / 0.39));
-        board.style.setProperty("--string", smooth((scroll - 0.67) / 0.22));
-        board.style.setProperty("--notes", smooth((scroll - 0.79) / 0.2));
-        stage.style.setProperty("--caption", 1 - smooth(scroll / 0.3));
-        stage.style.setProperty("--paper", 1 - smooth((scroll - 0.21) / 0.75));
+      if (progress === 1 && scroll === 1) return;
+      if (motion && progress !== scroll) {
+        const pull = 1 - smooth((progress - 0.44) / 0.39);
+        evidence.style.transform = "scale(" + (1 + pull * 1.55) + ")";
+        print.style.setProperty("--pull", pull);
+        photo.style.setProperty("--case", smooth((progress - 0.32) / 0.36));
+        threads.style.setProperty("--string", smooth((progress - 0.67) / 0.22));
+        board.style.setProperty("--notes", smooth((progress - 0.79) / 0.2));
+        stage.style.setProperty("--caption", 1 - smooth(progress / 0.3));
+        stage.style.opacity = 1 - smooth((progress - 0.21) / 0.75);
       }
+      scroll = progress;
       last = now;
       // Keep the About transition working even if the artwork never arrives.
       if (!wash) {
-        if (scroll !== target) wake();
         return;
       }
       const t = motion ? (now - start) / 1000 : 5;
@@ -201,7 +206,6 @@ export default function Ink({ intro, replay, motion, active, loop }) {
       force *= Math.exp(-dt / 220);
       c.clearRect(-width / 2, -height * 0.46, width, height);
       if (scroll >= 0.96) {
-        if (scroll !== target) wake();
         return;
       }
       c.save();
@@ -275,8 +279,7 @@ export default function Ink({ intro, replay, motion, active, loop }) {
       c.restore();
 
       // Only repaint while ink or scroll progress is changing.
-      if (scroll !== target || force >= 0.01 || drops.length || bloom < 1)
-        wake();
+      if (force >= 0.01 || drops.length || bloom < 1) wake();
     }
     resize();
     window.addEventListener("resize", resize);
@@ -294,7 +297,6 @@ export default function Ink({ intro, replay, motion, active, loop }) {
       start = performance.now();
       if (window.scrollY > 0) {
         start -= 5000;
-        scroll = clamp(window.scrollY / height) * 0.999;
       }
       wake();
     });

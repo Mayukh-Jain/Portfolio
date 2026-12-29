@@ -44,7 +44,7 @@ export function useSceneNavigation() {
                   trigger: incoming,
                   start: "top bottom",
                   end: "top top",
-                  scrub: 0.12,
+                  scrub: true,
                   toggleClass: { targets: incoming, className: "printing" },
                 },
               })
@@ -85,7 +85,7 @@ export function useSceneNavigation() {
               trigger: incoming,
               start: "top bottom",
               end: "top top",
-              scrub: 0.12,
+              scrub: true,
               toggleClass: { targets: bridge, className: "crossing" },
             },
           });

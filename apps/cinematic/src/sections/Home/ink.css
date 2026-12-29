@@ -133,7 +133,6 @@ section#home {
     inset: 0;
     height: 100svh;
     pointer-events: none;
-    opacity: var(--paper, 1);
   }
   .test:before {
     content: "";
