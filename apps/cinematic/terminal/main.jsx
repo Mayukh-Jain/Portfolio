@@ -53,7 +53,65 @@ function Feed({ name, children, feed: { data, reload } }) {
     </section>
   );
 }
-function Calendar({ days }) {
+function contestResults(contests) {
+  if (!contests?.length)
+    return [
+      {
+        title: contests
+          ? "No ranked contests"
+          : "Contest history unavailable",
+      },
+    ];
+  return contests.map(
+    ({ date, title, rating, problemsSolved, totalProblems }) => ({
+      date,
+      title,
+      summary:
+        "Rating " +
+        rating +
+        " · " +
+        problemsSolved +
+        "/" +
+        totalProblems +
+        " solved",
+    }),
+  );
+}
+
+function ContestTimeline({ contests }) {
+  return (
+    <div className="contestTimeline">
+      <h3>Ranked contests (UTC)</h3>
+      <ol>
+        {contestResults(contests).map(({ date, title, summary }) => (
+          <li key={title}>
+            {date && <time dateTime={date}>{date}</time>}
+            <b>{title}</b>
+            {summary && <span>{summary}</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+function SubmissionMap({ days }) {
+  if (!days?.length) return null;
+  const total = days.reduce((n, d) => n + d[2], 0);
+  return (
+    <div className="submissionMap">
+      <h3>Submission timeline · {days[0][0].slice(0, 4)}</h3>
+      <div className="scale">
+        <b>{total} submissions</b>
+        <span>1</span>
+        <span>2–4</span>
+        <span>5–9</span>
+        <span>10+</span>
+      </div>
+      <Calendar days={days} unit="submission" />
+    </div>
+  );
+}
+function Calendar({ days, unit = "contribution" }) {
   const [selected, select] = useState();
   const offset = new Date(days[0][0]).getUTCDay();
   return (
@@ -61,11 +119,12 @@ function Calendar({ days }) {
       <div
         className="calendar"
         role="img"
-        aria-label="Daily GitHub contribution intensity from zero to four"
+        aria-label={"Daily " + unit + " intensity from zero to four"}
       >
         {days.map(([date, level], i) => (
           <i
             key={date}
+            className={selected === i ? "selected" : undefined}
             style={{
               gridRow: i === 0 ? offset + 1 : undefined,
               background: [
@@ -85,7 +144,7 @@ function Calendar({ days }) {
         <span>{days.filter((d) => d[1]).length} active days</span>
         <input
           type="range"
-          aria-label="Explore calendar by day"
+          aria-label={"Explore " + unit + " calendar by day"}
           min="0"
           max={days.length - 1}
           value={selected ?? days.length - 1}
@@ -94,16 +153,110 @@ function Calendar({ days }) {
         <span aria-live="polite">
           {selected === undefined
             ? days[0][0] + " → " + days.at(-1)[0]
-            : days[selected][0] + " · Level " + days[selected][1] + "/4"}
+            : days[selected][0] +
+              " · " +
+              (days[selected][2] != null
+                ? days[selected][2] +
+                  " " +
+                  unit +
+                  (days[selected][2] === 1 ? "" : "s")
+                : "Level " + days[selected][1] + "/4")}
         </span>
       </div>
     </>
   );
 }
 
+const number = (n) => n.toLocaleString("en-US");
+function delta(round) {
+  const change = round.newRating - round.oldRating;
+  return (change > 0 ? "+" : "") + change;
+}
+function metrics(name, data) {
+  if (name === "leetcode") {
+    const { ranking, calendar, contest, submitted, accepted } = data;
+    return [
+      ...(ranking ? [["Global rank", "#" + number(ranking)]] : []),
+      ...(submitted && accepted != null
+        ? [
+            [
+              "Accepted submissions",
+              number(accepted) + " / " + number(submitted),
+            ],
+            ["Acceptance", ((100 * accepted) / submitted).toFixed(1) + "%"],
+          ]
+        : []),
+      ...(calendar
+        ? [
+            ["Active days this year", calendar.totalActiveDays],
+            ["Streak", calendar.streak + " days"],
+          ]
+        : []),
+      ...(contest?.attendedContestsCount
+        ? [
+            ["Ranked contests", contest.attendedContestsCount],
+            ["Contest rating", Math.round(contest.rating)],
+            [
+              "Contest rank",
+              "#" +
+                number(contest.globalRanking) +
+                " · Top " +
+                contest.topPercentage +
+                "%",
+            ],
+          ]
+        : []),
+    ];
+  }
+  if (name === "codeforces") {
+    const h = data.history;
+    if (!h?.length) return [["Contest history", "Unavailable"]];
+    const best = h.reduce((a, b) => (a.rank < b.rank ? a : b));
+    return [
+      ["Rated contests", h.length],
+      ["Best place", "#" + number(best.rank)],
+      ["Latest change", delta(h.at(-1)) + " pts"],
+    ];
+  }
+  const { days } = data;
+  let streak = 0,
+    best = 0;
+  for (const [, level] of days) {
+    streak = level ? streak + 1 : 0;
+    best = Math.max(streak, best);
+  }
+  const active = days.filter(([, level]) => level);
+  const sum = (rows) => number(rows.reduce((total, row) => total + row[2], 0));
+  const peak = days.reduce((a, b) => (a[2] >= b[2] ? a : b));
+  return [
+    ...(days.every((row) => Number.isInteger(row[2]))
+      ? [
+          ["Contributions", sum(days)],
+          ["Last 30 days", sum(days.slice(-30))],
+          ...(peak[2] ? [["Busiest day", peak[0] + " · " + peak[2]]] : []),
+        ]
+      : []),
+    ["Active days (30d)", days.slice(-30).filter((d) => d[1]).length],
+    ["Longest streak", best + " days"],
+    ["Last activity", active.at(-1)?.[0] ?? "None"],
+  ];
+}
+function Metrics({ name, data }) {
+  return (
+    <dl>
+      {metrics(name, data).map(([key, value]) => (
+        <div key={key}>
+          <dt>{key}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 function report(name, data) {
   if (!data)
     return data === null ? "Signal lost. Run " + name + " again to retry." : "";
+  const details = metrics(name, data).map(([k, v]) => k.padEnd(22) + v);
   if (name === "leetcode") {
     const { counts, recent } = data;
     return [
@@ -115,6 +268,11 @@ function report(name, data) {
           "  " +
           Math.round((100 * counts[k]) / (counts.All || 1)) +
           "%",
+      ),
+      ...details,
+      "Ranked contests (UTC)",
+      ...contestResults(data.contests).map(({ date, title, summary }) =>
+        date ? date + "  " + title + " · " + summary : title,
       ),
       "Recent accepts (UTC)",
       ...(recent?.length
@@ -136,24 +294,31 @@ function report(name, data) {
       rating === maxRating
         ? "At personal best"
         : maxRating - rating + " points below peak",
+      ...details,
+      ...(data.history ?? [])
+        .slice(-6)
+        .reverse()
+        .map(
+          (r) =>
+            r.contestName +
+            " · #" +
+            number(r.rank) +
+            " · " +
+            r.newRating +
+            " (" +
+            delta(r) +
+            ")",
+        ),
     ].join("\n");
   }
   const { days } = data;
-  let streak = 0,
-    best = 0;
-  for (const [, level] of days) {
-    streak = level ? streak + 1 : 0;
-    best = Math.max(streak, best);
-  }
-  const active = days.filter(([, level]) => level);
   return [
     "@Mayukh-Jain  //  " + days[0][0] + " → " + days.at(-1)[0],
-    "Active days      " + active.length + " / " + days.length,
-    "Last 30 days     " +
-      days.slice(-30).filter(([, l]) => l).length +
-      " active",
-    "Longest streak   " + best + " days",
-    "Last activity    " + (active.at(-1)?.[0] ?? "None"),
+    "Active days           " +
+      days.filter((d) => d[1]).length +
+      " / " +
+      days.length,
+    ...details,
   ].join("\n");
 }
 
@@ -172,9 +337,12 @@ function Readout({ name, data, latest }) {
     return () => clearInterval(timer);
   }, [latest, reduced, text]);
   const elapsed = latest && !reduced ? progress : 2200;
-  const count = Math.floor(
-    Math.max(0, elapsed - 500) * Math.max(0.09, text.length / 1700),
-  );
+  const count =
+    elapsed >= 2200
+      ? text.length
+      : Math.floor(
+          Math.max(0, elapsed - 500) * Math.max(0.09, text.length / 1700),
+        );
   const bars = Math.min(12, Math.floor(elapsed / 40));
   const done = text && count >= text.length;
   return (
@@ -338,6 +506,9 @@ function Terminal() {
                   </span>
                 ))}
               </p>
+              <Metrics name="leetcode" data={feeds.leetcode.data} />
+              <SubmissionMap days={feeds.leetcode.data.submissionDays} />
+              <ContestTimeline contests={feeds.leetcode.data.contests} />
               <h3>Recent accepts</h3>
               {recent?.length
                 ? recent.map(({ title, titleSlug, timestamp }, i) => (
@@ -359,17 +530,45 @@ function Terminal() {
           )}
         </Feed>
         <Feed name="codeforces" feed={feeds.codeforces}>
-          {({ rating, maxRating, rank, maxRank }) => (
+          {({ rating, maxRating, rank, maxRank, history }) => (
             <>
               <strong>{rating}</strong> {rank}
               <p>
                 Peak <b>{maxRating}</b> / {maxRank}
               </p>
+              <Metrics name="codeforces" data={feeds.codeforces.data} />
+              {history?.length > 0 && (
+                <>
+                  <h3>Recent rated rounds</h3>
+                  {history
+                    .slice(-3)
+                    .reverse()
+                    .map((r) => (
+                      <a
+                        className="solve"
+                        key={r.contestId}
+                        target="_blank"
+                        rel="noreferrer"
+                        href={"https://codeforces.com/contest/" + r.contestId}
+                      >
+                        {r.contestName}{" "}
+                        <b>
+                          #{number(r.rank)} · {delta(r)}
+                        </b>
+                      </a>
+                    ))}
+                </>
+              )}
             </>
           )}
         </Feed>
         <Feed name="github" feed={feeds.github}>
-          {(data) => <Calendar {...data} />}
+          {(data) => (
+            <>
+              <Calendar {...data} />
+              <Metrics name="github" data={data} />
+            </>
+          )}
         </Feed>
       </div>
       <Console feeds={feeds} />
