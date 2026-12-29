@@ -1,3 +1,4 @@
+import terminal from "../api/terminal.js";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -44,6 +45,7 @@ function resolveFile(urlPath) {
 }
 
 const server = http.createServer((req, res) => {
+  if (req.url.split("?")[0].replace(/\/$/, "") === "/api/terminal") return terminal(req, res);
   const resolved = resolveFile(req.url || "/");
   if (resolved?.redirect) {
     res.writeHead(308, { Location: resolved.redirect });

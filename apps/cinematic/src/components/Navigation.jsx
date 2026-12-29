@@ -1,4 +1,4 @@
-import { Menu, X } from "lucide-react";
+import { Menu, Terminal, X } from "lucide-react";
 import { EditionButton } from "@portfolio/edition-switcher";
 
 export default function Navigation({
@@ -39,6 +39,21 @@ export default function Navigation({
         )}
       </nav>
       <div className="headerActions">
+        {!hideEditions && (
+          <a
+            href="/terminal/"
+            aria-label="The Terminal — Competitive programming"
+            title="The Terminal"
+            style={{
+              display: "grid",
+              placeItems: "center",
+              width: 40,
+              height: 40,
+            }}
+          >
+            <Terminal size={21} />
+          </a>
+        )}
         {!hideEditions && (
           <EditionButton
             onClick={(e) => {

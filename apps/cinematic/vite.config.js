@@ -1,3 +1,4 @@
+import terminal from "../../api/terminal.js";
 import react from "@vitejs/plugin-react";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import http from "node:http";
@@ -125,7 +126,21 @@ function serveClassicEdition() {
 
 export default defineConfig(() => {
   return {
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.join(repoRoot, "apps/cinematic/index.html"),
+          terminal: path.join(repoRoot, "apps/cinematic/terminal/index.html"),
+        },
+      },
+    },
     plugins: [
+      {
+        name: "terminal-api",
+        configureServer(server) {
+          server.middlewares.use("/api/terminal", terminal);
+        },
+      },
       react(),
       serveSharedPreviews(),
       serveClassicEdition(),
